@@ -1,0 +1,2875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>About ApexCore Capital — Built by Quants, Validated by Markets</title>
+<meta name="description" content="Quantitative asset management founded by MIT researchers and Goldman Sachs traders. SEC-registered, FCA-authorised, $14.2B AUM."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ───────────────────────────────────────── */
+:root{
+  --blk:#050505;--c1:#0d0c08;--c2:#131209;--c3:#1a1810;
+  --gold:#c9a84c;--gold-l:#e8cc72;--gold-d:#a8863a;
+  --gold-b:rgba(201,168,76,.2);--gold-g:rgba(201,168,76,.09);
+  --gold-glow:rgba(201,168,76,.18);
+  --w:#fff;--ow:#ede7d4;--mu:#7a7060;--mu2:#52493c;
+  --ff:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+  --r:10px;--rl:18px;--tr:.26s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--fb);background:var(--blk);color:var(--w);line-height:1.6;
+  overflow-x:hidden;max-width:100vw;min-width:0}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--c1)}
+::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:2px}
+::selection{background:var(--gold);color:var(--blk)}
+h1,h2,h3,h4{font-family:var(--ff);font-weight:700;line-height:1.13}
+h1{font-size:clamp(1.75rem,5vw,3.8rem)}
+h2{font-size:clamp(1.5rem,3.5vw,2.5rem)}
+h3{font-size:clamp(.9rem,2vw,1.2rem)}
+p{color:var(--ow);font-weight:300}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 1.25rem;width:100%;min-width:0}
+section{padding:5rem 0;min-width:0}
+img,svg,canvas{max-width:100%}
+
+body::before{content:'';position:fixed;inset:0;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.028'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5}
+
+.label{font-family:var(--ff);font-size:.65rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.75rem}
+.grid-bg{background-image:linear-gradient(rgba(201,168,76,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.016) 1px,transparent 1px);background-size:72px 72px}
+
+/* ── ANIMATIONS ───────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{0%{background-position:-300% center}100%{background-position:300% center}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes barFill{from{width:0}to{width:var(--w-end,70%)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.28)}50%{box-shadow:0 0 0 8px rgba(201,168,76,0)}}
+
+[data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+[data-reveal].visible{opacity:1;transform:translateY(0)}
+
+/* ── BUTTONS ──────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.6rem;border-radius:8px;
+  font-family:var(--ff);font-size:.82rem;font-weight:600;letter-spacing:.03em;cursor:pointer;border:none;transition:all var(--tr);white-space:nowrap}
+.btn-p{background:var(--gold);color:var(--blk)}
+.btn-p:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.24)}
+.btn-o{background:transparent;color:var(--w);border:1px solid var(--gold-b)}
+.btn-o:hover{border-color:var(--gold);color:var(--gold-l);transform:translateY(-2px)}
+.btn-sm{padding:.48rem 1.1rem;font-size:.76rem}
+
+/* ── CARDS ────────────────────────────────────────── */
+.card{background:rgba(14,12,7,.82);border:1px solid var(--gold-b);border-radius:var(--rl);
+  padding:1.6rem;backdrop-filter:blur(12px);transition:all var(--tr);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity var(--tr)}
+.card:hover{border-color:rgba(201,168,76,.45);transform:translateY(-3px);box-shadow:0 20px 60px rgba(201,168,76,.1),0 4px 20px rgba(0,0,0,.4)}
+.card:hover::before{opacity:1}
+
+.sec-head{text-align:center;margin-bottom:3.5rem}
+.sec-head h2{margin-bottom:.8rem}
+.sec-head p{max-width:500px;margin:0 auto;color:var(--mu);font-size:.93rem}
+
+.badge{display:inline-block;padding:.2rem .7rem;border-radius:100px;font-size:.65rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.bg{background:var(--gold-g);color:var(--gold);border:1px solid rgba(201,168,76,.22)}
+.bs{background:rgba(185,185,185,.07);color:#bbb;border:1px solid rgba(185,185,185,.16)}
+.bgr{background:rgba(0,195,95,.07);color:#00c35f;border:1px solid rgba(0,195,95,.18)}
+
+/* ══════════════════════════════════════════════════
+   APEX SIGNAL STRIP — proprietary data ticker
+══════════════════════════════════════════════════ */
+@keyframes apxScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes apxPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+/* apxWaveLine removed — static strip line */
+.apx-strip{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:30px;display:flex;align-items:center;
+  background:#05040200;
+  overflow:hidden;
+}
+/* Animated SVG wave line background */
+.apx-waveline{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;overflow:hidden;
+}
+.apx-waveline-svg{
+  position:absolute;bottom:0;left:0;width:200%;height:100%;
+  opacity:.18;
+}
+.apx-waveline-path{
+  fill:none;stroke:var(--gold);stroke-width:1px;
+}
+/* Solid dark backdrop */
+.apx-strip-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(4,3,1,.98) 0%,rgba(7,6,3,.97) 50%,rgba(4,3,1,.98) 100%);
+  border-bottom:1px solid rgba(201,168,76,.22);
+}
+/* Gold static line at very bottom */
+.apx-strip-line{
+  position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(201,168,76,.12) 10%,
+    rgba(201,168,76,.5) 35%,
+    var(--gold) 50%,
+    rgba(201,168,76,.5) 65%,
+    rgba(201,168,76,.12) 90%,
+    transparent 100%);
+}
+/* Left LIVE badge */
+.apx-live{
+  position:relative;z-index:2;
+  flex-shrink:0;
+  display:flex;align-items:center;gap:.32rem;
+  padding:0 .75rem 0 .85rem;
+  border-right:1px solid rgba(201,168,76,.15);
+  height:100%;
+}
+.apx-live-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#00c35f;
+  box-shadow:0 0 6px rgba(0,195,95,.7);
+  animation:apxPulse 1.5s ease-in-out infinite;
+  flex-shrink:0;
+}
+.apx-live-label{
+  font-family:var(--ff);font-size:.52rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-d);
+}
+/* Scroll container */
+.apx-scroll{position:relative;z-index:2;flex:1;overflow:hidden;height:100%}
+.apx-track{
+  display:flex;align-items:center;height:100%;
+  animation:apxScroll 110s linear infinite;
+  width:max-content;
+  white-space:nowrap;
+}
+/* Individual ticker item */
+.apx-item{
+  display:inline-flex;align-items:center;gap:.38rem;
+  padding:0 1.05rem;
+  border-right:1px solid rgba(201,168,76,.07);
+  height:100%;
+}
+.apx-code{
+  font-family:var(--ff);font-size:.6rem;font-weight:700;
+  letter-spacing:.06em;color:var(--mu);text-transform:uppercase;
+}
+.apx-val{
+  font-family:var(--ff);font-size:.63rem;font-weight:800;
+  color:var(--ow);letter-spacing:.01em;
+}
+.apx-chg-up{font-size:.57rem;font-weight:700;color:#00c35f;letter-spacing:.02em}
+.apx-chg-dn{font-size:.57rem;font-weight:700;color:#e05555;letter-spacing:.02em}
+.apx-sep{width:1px;height:10px;background:rgba(201,168,76,.14);flex-shrink:0;margin:0 .1rem}
+/* Special ApexCore item */
+.apx-item-apex .apx-code{color:var(--gold-d)}
+.apx-item-apex .apx-val{color:var(--gold);text-shadow:0 0 12px rgba(201,168,76,.35)}
+/* Right fade edges */
+.apx-fade-l,.apx-fade-r{
+  position:absolute;top:0;bottom:0;width:80px;z-index:3;pointer-events:none;
+}
+.apx-fade-l{left:0;background:linear-gradient(90deg,rgba(4,3,1,.98),transparent)}
+.apx-fade-r{right:0;background:linear-gradient(270deg,rgba(4,3,1,.98),transparent)}
+
+/* ══════════════════════════════════════════════════
+   NAVBAR — no overflow, compact
+══════════════════════════════════════════════════ */
+.navbar{
+  position:fixed;top:30px;left:0;right:0;z-index:999;
+  height:58px;display:flex;align-items:center;
+  padding:0 1.25rem;
+  background:rgba(5,4,2,.94);backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--gold-b);
+  transition:var(--tr);overflow:hidden;
+}
+.navbar.scrolled{border-bottom-color:rgba(201,168,76,.09)}
+
+.nav-logo{font-family:var(--ff);font-size:1.1rem;font-weight:800;letter-spacing:-.02em;
+  flex-shrink:0;white-space:nowrap;line-height:1}
+.nav-logo span{color:var(--gold)}
+.nav-logo sup{font-size:.38em;color:var(--gold-d);vertical-align:super;font-weight:600}
+
+/* centered list */
+.nav-list{display:flex;align-items:center;gap:0;list-style:none;
+  position:absolute;left:50%;transform:translateX(-50%)}
+.nav-item{position:relative}
+.nav-link{display:flex;align-items:center;gap:.22rem;font-size:.72rem;font-weight:500;
+  color:var(--mu);padding:.38rem .58rem;border-radius:5px;
+  transition:color var(--tr),background var(--tr);white-space:nowrap;cursor:pointer;line-height:1}
+.nav-link:hover,.nav-link.active{color:var(--w);background:rgba(255,255,255,.04)}
+.nav-link svg{flex-shrink:0;transition:transform var(--tr)}
+.nav-item:hover>.nav-link svg{transform:rotate(180deg)}
+
+/* dropdown */
+.drop{position:absolute;top:calc(100% + 6px);left:50%;
+  transform:translateX(-50%) translateY(6px);
+  background:#0c0b07;border:1px solid var(--gold-b);border-radius:14px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease,visibility .2s;
+  box-shadow:0 24px 60px rgba(0,0,0,.75);z-index:500;min-width:185px;padding:.9rem}
+.nav-item:hover .drop{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.drop.mega{min-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+.drop-col{padding:1.1rem}
+.drop-col+.drop-col{border-left:1px solid var(--gold-b);background:rgba(201,168,76,.02)}
+.drop-head{font-family:var(--ff);font-size:.58rem;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold-d);padding-bottom:.45rem;margin-bottom:.45rem;border-bottom:1px solid var(--gold-b)}
+.d-item{display:flex;align-items:center;gap:.5rem;padding:.38rem .55rem;border-radius:6px;
+  font-size:.76rem;color:var(--ow);transition:background var(--tr),color var(--tr);cursor:pointer}
+.d-item:hover{background:rgba(201,168,76,.08);color:var(--gold-l)}
+.d-item svg{color:var(--gold-d);flex-shrink:0;opacity:.65}
+.d-new{font-size:.54rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:.08rem .4rem;border-radius:3px;background:rgba(201,168,76,.14);
+  color:var(--gold-l);border:1px solid rgba(201,168,76,.26);margin-left:.2rem}
+.m-item{display:flex;align-items:flex-start;gap:.6rem;padding:.5rem .55rem;border-radius:7px;cursor:pointer;transition:background var(--tr)}
+.m-item:hover{background:rgba(201,168,76,.07)}
+.m-ico{width:30px;height:30px;border-radius:6px;background:var(--gold-g);border:1px solid var(--gold-b);
+  display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0;margin-top:1px}
+.m-title{font-family:var(--ff);font-size:.76rem;font-weight:600;color:var(--w);margin-bottom:.1rem}
+.m-desc{font-size:.68rem;color:var(--mu);line-height:1.42}
+
+/* right */
+.nav-right{display:flex;align-items:center;gap:.55rem;flex-shrink:0;margin-left:auto}
+.nav-glob{font-size:.68rem;color:var(--mu);display:flex;align-items:center;gap:.25rem;
+  padding:.3rem .65rem;border:1px solid var(--gold-b);border-radius:5px;cursor:pointer;transition:all var(--tr)}
+.nav-glob:hover{border-color:var(--gold);color:var(--gold-l)}
+/* Get Started — slightly compact so burger breathes */
+.nav-cta{
+  background:var(--gold);color:var(--blk);
+  padding:.34rem .82rem;border-radius:6px;
+  font-family:var(--ff);font-size:.7rem;font-weight:700;letter-spacing:.02em;
+  transition:all var(--tr);flex-shrink:0;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--gold-l);transform:translateY(-1px)}
+
+/* burger — bigger, well-spaced from cta */
+.burger{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;
+  padding:9px 10px;z-index:1001;flex-shrink:0;
+  margin-left:.5rem;                          /* gap from Get Started */
+  border:1px solid rgba(201,168,76,.28);border-radius:8px;
+  background:rgba(201,168,76,.06);
+  transition:border-color var(--tr),background var(--tr),box-shadow var(--tr);
+}
+.burger:hover{
+  border-color:rgba(201,168,76,.6);
+  background:rgba(201,168,76,.13);
+  box-shadow:0 0 16px rgba(201,168,76,.18);
+}
+.burger span{display:block;width:22px;height:2px;background:var(--ow);border-radius:2px;transition:var(--tr)}
+
+/* ══════════════════════════════════════════════════
+   MOBILE NAV — Elite Half-Screen Drawer
+══════════════════════════════════════════════════ */
+
+/* Overlay */
+.mob-overlay{
+  display:none;position:fixed;top:30px;left:0;right:0;bottom:0;z-index:1000;
+  background:rgba(0,0,0,.72);backdrop-filter:blur(4px);
+  opacity:0;transition:opacity .35s ease;
+}
+.mob-overlay.open{display:block;opacity:1}
+
+.mob-nav{
+  display:none;position:fixed;top:30px;right:0;bottom:0;z-index:1001;
+  width:min(52vw, 340px);
+  background:linear-gradient(180deg,#0a0907 0%,#060503 100%);
+  border-left:1px solid var(--gold-b);
+  backdrop-filter:blur(40px);
+  flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;
+  transform:translateX(100%);
+  transition:transform .38s cubic-bezier(.4,0,.2,1);
+  box-shadow:-24px 0 80px rgba(0,0,0,.65);
+}
+.mob-nav.open{display:flex;transform:translateX(0)}
+
+@media(max-width:480px){
+  .mob-nav{width:min(80vw,320px)}
+}
+
+/* top bar inside mobile nav */
+.mob-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 1rem;border-bottom:1px solid var(--gold-b);
+  position:sticky;top:0;background:rgba(8,7,4,.98);z-index:10;flex-shrink:0;
+  background:linear-gradient(180deg,rgba(10,8,5,1) 0%,rgba(8,6,3,.96) 100%);
+}
+.mob-logo{font-family:var(--ff);font-size:.95rem;font-weight:800;letter-spacing:-.02em}
+.mob-logo span{color:var(--gold)}
+.mob-close{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--gold-b);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;background:rgba(201,168,76,.03);
+  transition:border-color .3s ease,background .3s ease,box-shadow .3s ease,transform .3s ease;
+  flex-shrink:0;position:relative;overflow:hidden;
+}
+.mob-close:hover{
+  border-color:var(--gold);
+  background:rgba(201,168,76,.12);
+  box-shadow:0 0 18px rgba(201,168,76,.28);
+  transform:rotate(90deg) scale(1.08);
+}
+/* Two bars that form the X */
+.mob-close-bar{
+  position:absolute;
+  width:15px;height:1.8px;border-radius:2px;
+  background:var(--mu);
+  transform-origin:center;
+  transition:background .3s ease, transform .42s cubic-bezier(.34,1.3,.64,1), opacity .3s ease;
+  left:50%;top:50%;margin-left:-7.5px;margin-top:-.9px;
+}
+.mob-close-bar-a{transform:rotate(45deg)}
+.mob-close-bar-b{transform:rotate(-45deg)}
+.mob-close:hover .mob-close-bar{background:var(--gold-l)}
+
+/* Entry animation: bars scale in from 0 then settle */
+@keyframes barSpringA{
+  0%  {transform:rotate(45deg) scaleX(0);opacity:0}
+  60% {transform:rotate(45deg) scaleX(1.15);opacity:1}
+  100%{transform:rotate(45deg) scaleX(1)}
+}
+@keyframes barSpringB{
+  0%  {transform:rotate(-45deg) scaleX(0);opacity:0}
+  60% {transform:rotate(-45deg) scaleX(1.15);opacity:1}
+  100%{transform:rotate(-45deg) scaleX(1)}
+}
+@keyframes closeBtnPop{
+  0%  {transform:scale(0) rotate(-90deg);opacity:0}
+  65% {transform:scale(1.12) rotate(8deg);opacity:1}
+  100%{transform:scale(1) rotate(0deg);opacity:1}
+}
+.mob-nav.open .mob-close{
+  animation:closeBtnPop .46s cubic-bezier(.34,1.4,.64,1) both;
+  border-color:rgba(201,168,76,.38);
+  background:rgba(201,168,76,.07);
+}
+.mob-nav.open .mob-close-bar-a{animation:barSpringA .38s .05s cubic-bezier(.34,1.3,.64,1) both}
+.mob-nav.open .mob-close-bar-b{animation:barSpringB .38s .10s cubic-bezier(.34,1.3,.64,1) both}
+
+/* ── FLOATING LINK ICONS ────────────────────────────────────── */
+@keyframes iconFloat{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  40%{transform:translateY(-3px) rotate(-4deg)}
+  70%{transform:translateY(-1px) rotate(2deg)}
+}
+@keyframes sectionLabelSlide{
+  from{opacity:0;transform:translateX(-8px)}
+  to{opacity:1;transform:translateX(0)}
+}
+/* Section label rows */
+.mob-section-label{
+  display:flex;align-items:center;gap:.52rem;
+}
+.mob-section-label .sec-ico{
+  font-size:.9rem;
+  animation:iconFloat 3s ease-in-out infinite;
+  display:inline-block;line-height:1;
+  filter:drop-shadow(0 1px 4px rgba(201,168,76,.35));
+}
+.mob-link-ico{
+  width:28px;height:28px;border-radius:7px;
+  background:rgba(201,168,76,.07);
+  border:1px solid rgba(201,168,76,.14);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease;
+}
+.mob-link:hover .mob-link-ico,
+.mob-link:active .mob-link-ico{
+  background:rgba(201,168,76,.14);
+  border-color:rgba(201,168,76,.35);
+  animation:iconFloat .9s ease-in-out infinite;
+}
+.mob-link-ico svg{
+  stroke:var(--gold-d);transition:stroke .25s ease;
+}
+.mob-link:hover .mob-link-ico svg,
+.mob-link:active .mob-link-ico svg{
+  stroke:var(--gold-l);
+}
+.mob-link-label{flex:1;display:flex;align-items:center;gap:.45rem}
+/* Gold-highlighted link variant already uses inline style; keep it */
+.mob-link-gold .mob-link-ico{
+  background:rgba(201,168,76,.13);border-color:rgba(201,168,76,.3);
+}
+.mob-link-gold .mob-link-ico svg{stroke:var(--gold)}
+
+/* portfolio strip */
+.mob-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;
+  padding:.75rem .85rem;border-bottom:1px solid rgba(255,255,255,.05);
+}
+.mob-strip-item{background:rgba(201,168,76,.05);border:1px solid var(--gold-b);
+  border-radius:7px;padding:.55rem .4rem;text-align:center}
+.mob-strip-item .ms-val{font-family:var(--ff);font-size:.82rem;font-weight:800;color:var(--gold);display:block;line-height:1}
+.mob-strip-item .ms-lbl{font-size:.52rem;color:var(--mu);letter-spacing:.05em;text-transform:uppercase;margin-top:.22rem;display:block}
+.mob-strip-item .ms-chg{font-size:.56rem;color:#00c35f;margin-top:.08rem;display:block}
+
+/* market ticker mini */
+.mob-ticker{padding:.5rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.05);overflow:hidden}
+.mob-ticker-inner{display:flex;gap:1.5rem;animation:ticker 28s linear infinite;white-space:nowrap}
+.mob-ticker-inner span{font-size:.68rem;color:var(--mu);flex-shrink:0}
+.mob-ticker-inner strong{color:var(--gold)}
+
+/* nav sections */
+.mob-body{flex:1;padding:.75rem .85rem 1.2rem}
+.mob-section-label{font-family:var(--ff);font-size:.55rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold-d);margin:1rem 0 .4rem}
+.mob-link{display:flex;align-items:center;justify-content:space-between;gap:.55rem;
+  padding:.58rem .75rem;border-radius:9px;font-family:var(--ff);font-size:.8rem;
+  font-weight:600;color:var(--ow);transition:all var(--tr);border:1px solid transparent;
+  margin-bottom:.22rem}
+.mob-link:hover,.mob-link:active{background:rgba(201,168,76,.07);border-color:var(--gold-b);color:var(--gold-l)}
+.mob-link-right{display:flex;align-items:center;gap:.5rem}
+.mob-link>svg{opacity:.35;flex-shrink:0;transition:opacity .25s,transform .25s}
+.mob-link:hover>svg,.mob-link:active>svg{opacity:.7;transform:translateX(2px)}
+.mob-badge-new{font-size:.55rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:.1rem .42rem;border-radius:3px;background:rgba(201,168,76,.14);
+  color:var(--gold-l);border:1px solid rgba(201,168,76,.3)}
+.mob-link svg{opacity:.4;flex-shrink:0}
+
+/* CTA group at bottom of mobile nav */
+.mob-cta-group{padding:.85rem;border-top:1px solid var(--gold-b);
+  display:flex;flex-direction:column;gap:.6rem;flex-shrink:0;
+  background:linear-gradient(180deg,rgba(201,168,76,.02) 0%,rgba(201,168,76,.05) 100%)}
+.mob-cta-main{display:flex;align-items:center;justify-content:center;gap:.4rem;
+  background:var(--gold);color:var(--blk);padding:.78rem;border-radius:9px;
+  font-family:var(--ff);font-size:.82rem;font-weight:700;letter-spacing:.02em;
+  transition:all var(--tr)}
+.mob-cta-main:hover{background:var(--gold-l);transform:translateY(-1px)}
+.mob-cta-secondary{display:flex;align-items:center;justify-content:center;
+  background:transparent;border:1px solid var(--gold-b);color:var(--ow);
+  padding:.68rem;border-radius:9px;font-family:var(--ff);font-size:.76rem;font-weight:600;
+  transition:all var(--tr)}
+.mob-cta-secondary:hover{border-color:var(--gold);color:var(--gold-l)}
+.mob-reg-row{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.mob-reg-chip{font-size:.56rem;color:var(--mu2);display:flex;align-items:center;gap:.28rem}
+.mob-reg-chip svg{color:var(--gold-d)}
+
+/* ══════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════ */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:88px;position:relative;overflow:hidden;width:100%}
+.hero-inner{display:grid;grid-template-columns:1fr 410px;gap:3rem;align-items:center;
+  position:relative;z-index:2;width:100%;min-width:0}
+.hero-bg{position:absolute;inset:0;
+  background:radial-gradient(ellipse 55% 50% at 52% 36%,rgba(201,168,76,.07) 0%,transparent 60%),
+             radial-gradient(ellipse 30% 35% at 10% 70%,rgba(150,118,38,.04) 0%,transparent 55%);
+  pointer-events:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid-lines{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(201,168,76,.016) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(201,168,76,.016) 1px,transparent 1px);background-size:80px 80px}
+.hero-inner{display:grid;grid-template-columns:1fr 410px;gap:3rem;align-items:center;
+  position:relative;z-index:2;width:100%}
+.hero-pill{display:inline-flex;align-items:center;gap:.45rem;
+  background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.16);
+  border-radius:100px;padding:.32rem .9rem;margin-bottom:1.6rem;
+  font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);animation:fadeUp .6s ease both;
+  flex-wrap:wrap;justify-content:center;max-width:100%}
+.hero-pill .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:pulseDot 1.8s infinite}
+.hero h1{animation:fadeUp .7s .1s ease both;margin-bottom:1.3rem}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold-l),var(--gold),var(--gold-d),var(--gold));
+  background-size:250% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;animation:shimmer 5s linear infinite}
+.hero-desc{font-size:.92rem;line-height:1.76;color:var(--mu);max-width:460px;
+  margin-bottom:2rem;animation:fadeUp .7s .2s ease both}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;animation:fadeUp .7s .3s ease both;margin-bottom:2rem}
+/* hero trust chips — mobile 2-col */
+.hero-trust{display:flex;flex-wrap:wrap;gap:1rem;animation:fadeUp .7s .4s ease both}
+.trust-chip{display:flex;align-items:center;gap:.35rem;font-size:.7rem;color:var(--mu2)}
+.trust-chip svg{color:var(--gold-d)}
+
+@media(max-width:768px){
+  .hero-trust{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+  .trust-chip{background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.1);
+    border-radius:7px;padding:.55rem .65rem;font-size:.66rem;color:var(--ow)}
+  .trust-chip svg{color:var(--gold);flex-shrink:0}
+}
+
+/* right panel */
+.hero-panel{position:relative;animation:fadeIn 1s .5s ease both}
+.signal-card{background:rgba(10,9,5,.88);border:1px solid var(--gold-b);border-radius:var(--rl);
+  padding:1.2rem;animation:floatY 6s ease-in-out infinite;backdrop-filter:blur(20px)}
+.sc-header{display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:.8rem;margin-bottom:.8rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.sc-title{font-family:var(--ff);font-size:.64rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.live-pill{display:inline-flex;align-items:center;gap:.28rem;font-size:.62rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:#00c35f;
+  background:rgba(0,195,95,.08);border:1px solid rgba(0,195,95,.2);padding:.15rem .55rem;border-radius:100px}
+.live-pill .dot{width:4px;height:4px;border-radius:50%;background:#00c35f;animation:pulseDot 1.4s infinite}
+.tick-row{display:grid;grid-template-columns:72px 1fr auto auto;align-items:center;
+  gap:.5rem;padding:.48rem 0;border-bottom:1px solid rgba(255,255,255,.032)}
+.tick-row:last-child{border-bottom:none;padding-bottom:0}
+.t-sym{font-family:var(--ff);font-size:.82rem;font-weight:700}
+.t-ex{font-size:.6rem;color:var(--mu);margin-top:.08rem}
+.spark{width:42px;height:18px}
+.t-price{font-family:var(--ff);font-size:.82rem;font-weight:700;text-align:right}
+.chg{font-size:.68rem;font-weight:600;padding:.13rem .42rem;border-radius:4px;text-align:right;min-width:50px}
+.up{color:#00c35f;background:rgba(0,195,95,.1)}
+.dn{color:#e05555;background:rgba(224,85,85,.1)}
+.fc{position:absolute;background:rgba(10,9,5,.92);border:1px solid var(--gold-b);
+  border-radius:var(--r);backdrop-filter:blur(18px);padding:.75rem .9rem}
+.fc-label{font-size:.6rem;color:var(--mu);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.25rem}
+.fc-val{font-family:var(--ff);font-size:1.2rem;font-weight:800;color:var(--gold);line-height:1}
+.fc-sub{font-size:.62rem;color:#00c35f;margin-top:.15rem}
+.fc-perf{top:22px;left:-65px;animation:floatY 7s .5s ease-in-out infinite}
+.fc-algo{bottom:-30px;left:-72px;width:172px;animation:floatY 8s 1s ease-in-out infinite}
+.fc-cover{top:-22px;right:-12px;animation:floatY 6.5s .3s ease-in-out infinite;font-size:.68rem;width:158px}
+.fc-cover .r-row{display:flex;align-items:center;justify-content:space-between;padding:.18rem 0;font-size:.67rem}
+.fc-cover .r-l{color:var(--mu)}
+.fc-cover .r-v{color:var(--gold-l);font-weight:600;font-family:var(--ff)}
+
+/* ── Ticker bar ───────────────────────────────────── */
+.ticker-bar{background:rgba(201,168,76,.03);border-top:1px solid var(--gold-b);
+  border-bottom:1px solid var(--gold-b);padding:.55rem 0;overflow:hidden;width:100%}
+.ticker-track{display:flex;gap:2.8rem;animation:ticker 28s linear infinite;white-space:nowrap;width:max-content}
+.ticker-track span{font-size:.72rem;color:var(--mu);flex-shrink:0}
+.ticker-track strong{color:var(--gold)}
+.upt{color:#00c35f}.dnt{color:#e05555}
+
+/* ── Stat row ─────────────────────────────────────── */
+.stat-row{padding:2.8rem 0;border-bottom:1px solid var(--gold-b);
+  background:rgba(12,10,5,.5);backdrop-filter:blur(12px)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:.4rem}
+.stat-grid-full{display:grid;grid-template-columns:1fr;margin-top:.4rem}
+.stat-item{text-align:center;padding:.85rem .4rem;position:relative}
+.stat-item+.stat-item::before{content:'';position:absolute;left:0;top:15%;height:70%;
+  width:1px;background:var(--gold-b)}
+.stat-n{font-family:var(--ff);font-size:clamp(1.3rem,2.5vw,2.1rem);font-weight:800;
+  color:var(--gold);display:block;line-height:1.05}
+.stat-l{font-size:.65rem;color:var(--mu);letter-spacing:.06em;text-transform:uppercase;
+  margin-top:.28rem;display:block}
+.stat-s{font-size:.6rem;color:#00c35f;margin-top:.08rem;display:block}
+
+/* Full-row investor stat */
+.stat-item-full{
+  text-align:center;padding:1.1rem 1rem;position:relative;
+  background:linear-gradient(135deg,rgba(201,168,76,.06) 0%,rgba(201,168,76,.02) 100%);
+  border:1px solid rgba(201,168,76,.18);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;
+  margin-top:.4rem;
+  box-shadow:0 0 30px rgba(201,168,76,.05),inset 0 1px 0 rgba(201,168,76,.12)
+}
+.stat-item-full::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sif-number{font-family:var(--ff);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;
+  color:var(--gold);line-height:1;text-shadow:0 0 30px rgba(201,168,76,.3)}
+.sif-body{display:flex;flex-direction:column;gap:.15rem}
+.sif-label{font-size:.78rem;color:var(--ow);font-weight:500;letter-spacing:.04em}
+.sif-sub{font-size:.65rem;color:#00c35f;letter-spacing:.05em;text-transform:uppercase}
+.sif-divider{width:1px;height:40px;background:var(--gold-b)}
+.sif-badges{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.sif-badge{font-size:.6rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:.28rem .7rem;border-radius:100px;border:1px solid var(--gold-b);
+  color:var(--gold-d);background:rgba(201,168,76,.06)}
+
+/* ── AI Engine ────────────────────────────────────── */
+.ai-section{background:var(--c1)}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+
+/* Advanced Neural Net ring system */
+@keyframes spinCW{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spinCCW{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+@keyframes orbitalPulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes dataDash{0%{stroke-dashoffset:300}100%{stroke-dashoffset:0}}
+@keyframes coreGlow{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.0),0 0 20px rgba(201,168,76,.12),inset 0 0 18px rgba(201,168,76,.04)}50%{box-shadow:0 0 0 12px rgba(201,168,76,.0),0 0 50px rgba(201,168,76,.28),inset 0 0 30px rgba(201,168,76,.1)}}
+@keyframes nodeOrbit1{0%{transform:rotate(0deg) translateX(115px) rotate(0deg)}100%{transform:rotate(360deg) translateX(115px) rotate(-360deg)}}
+@keyframes nodeOrbit2{0%{transform:rotate(90deg) translateX(80px) rotate(-90deg)}100%{transform:rotate(450deg) translateX(80px) rotate(-450deg)}}
+@keyframes nodeOrbit3{0%{transform:rotate(180deg) translateX(50px) rotate(-180deg)}100%{transform:rotate(540deg) translateX(50px) rotate(-540deg)}}
+@keyframes neuralPing{0%{transform:scale(0.8);opacity:0}40%{opacity:1}100%{transform:scale(2.2);opacity:0}}
+@keyframes scanLine{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes dataStream{0%{opacity:0;transform:translateY(-4px)}50%{opacity:1}100%{opacity:0;transform:translateY(4px)}}
+
+.ring-wrap{width:300px;height:300px;position:relative;margin:0 auto;overflow:hidden}
+
+/* SVG rings via absolute positioned layers */
+.ring-wrap-inner{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+
+/* Ring layers */
+.ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--gold-b)}
+.ring-r1{inset:0;border:1px solid rgba(201,168,76,.22);animation:spinCW 18s linear infinite}
+.ring-r1::after{content:'';position:absolute;top:-2px;left:50%;width:4px;height:4px;background:var(--gold);border-radius:50%;transform:translateX(-50%);box-shadow:0 0 8px var(--gold)}
+.ring-r2{inset:22px;border:1px dashed rgba(201,168,76,.13);animation:spinCCW 26s linear infinite}
+.ring-r2::after{content:'';position:absolute;bottom:-2px;left:50%;width:3px;height:3px;background:rgba(201,168,76,.7);border-radius:50%;transform:translateX(-50%);box-shadow:0 0 6px rgba(201,168,76,.5)}
+.ring-r3{inset:44px;border:1px solid rgba(201,168,76,.08);animation:spinCW 38s linear infinite}
+.ring-r3::before{content:'';position:absolute;top:-1.5px;right:20%;width:3px;height:3px;background:rgba(201,168,76,.5);border-radius:50%;box-shadow:0 0 5px rgba(201,168,76,.4)}
+.ring-r4{inset:66px;border:1px dashed rgba(201,168,76,.06);animation:spinCCW 52s linear infinite}
+
+/* Scan line */
+.ring-scan{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none}
+.ring-scan::before{content:'';position:absolute;top:0;left:50%;width:50%;height:100%;
+  background:conic-gradient(from 0deg at 0% 50%,transparent 0deg,rgba(201,168,76,.06) 60deg,rgba(201,168,76,.14) 80deg,transparent 100deg);
+  transform-origin:left center;animation:scanLine 4s linear infinite}
+
+/* Core */
+.ring-core{position:absolute;inset:88px;
+  background:radial-gradient(ellipse at center,rgba(201,168,76,.12) 0%,rgba(201,168,76,.04) 50%,transparent 100%);
+  border:1px solid rgba(201,168,76,.28);border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.18rem;animation:coreGlow 3.2s ease-in-out infinite;
+  backdrop-filter:blur(4px)}
+.ring-core::before{content:'';position:absolute;inset:-3px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.1);animation:neuralPing 2.4s ease-out infinite}
+.ring-core::after{content:'';position:absolute;inset:-8px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.06);animation:neuralPing 2.4s .6s ease-out infinite}
+.rc-lbl{font-size:.54rem;color:var(--mu);letter-spacing:.14em;text-transform:uppercase}
+.rc-val{font-family:var(--ff);font-size:1.5rem;font-weight:800;color:var(--gold);line-height:1;
+  text-shadow:0 0 20px rgba(201,168,76,.4)}
+.rc-sub{font-size:.58rem;color:#00c35f;letter-spacing:.04em}
+.rc-model{font-size:.5rem;color:var(--mu2);letter-spacing:.1em;margin-top:.05rem}
+
+/* Orbital nodes — positioned from center via orbit animation */
+.rnode-wrap{position:absolute;top:50%;left:50%;width:0;height:0}
+.rnode{width:34px;height:34px;background:rgba(8,7,4,.95);
+  border:1px solid var(--gold-b);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:.76rem;
+  position:absolute;transform:translate(-50%,-50%);
+  box-shadow:0 0 12px rgba(201,168,76,.08),inset 0 1px 0 rgba(201,168,76,.1);
+  transition:all .3s ease}
+.rnode:hover{border-color:var(--gold);box-shadow:0 0 20px rgba(201,168,76,.25)}
+.rnode-1{animation:nodeOrbit1 12s linear infinite}
+.rnode-2{animation:nodeOrbit2 18s linear infinite}
+.rnode-3{animation:nodeOrbit1 15s .5s linear infinite reverse}
+.rnode-4{animation:nodeOrbit2 22s 1s linear infinite reverse}
+
+/* Connecting lines SVG overlay */
+.ring-svg{position:absolute;inset:0;pointer-events:none;opacity:.18}
+
+/* Data stream dots */
+.ring-data{position:absolute;inset:0;pointer-events:none}
+.ring-data-dot{position:absolute;width:3px;height:3px;background:var(--gold);border-radius:50%;
+  animation:dataStream 2s ease-in-out infinite}
+.ring-data-dot:nth-child(1){top:12%;left:50%;animation-delay:0s}
+.ring-data-dot:nth-child(2){top:50%;right:8%;animation-delay:.5s}
+.ring-data-dot:nth-child(3){bottom:10%;left:50%;animation-delay:1s}
+.ring-data-dot:nth-child(4){top:50%;left:8%;animation-delay:1.5s}
+
+/* AI KPIs */
+.ai-text h2{margin-bottom:.9rem}
+.ai-text>p{color:var(--mu);line-height:1.76;font-size:.9rem;margin-bottom:1.4rem}
+.ai-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.6rem}
+.ai-kpi{background:rgba(201,168,76,.04);border:1px solid var(--gold-b);border-radius:var(--r);padding:.85rem}
+.ai-kpi .v{font-family:var(--ff);font-size:1.25rem;font-weight:800;color:var(--gold)}
+.ai-kpi .l{font-size:.68rem;color:var(--mu);margin-top:.12rem}
+
+/* ── Steps ────────────────────────────────────────── */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;position:relative}
+.steps-grid::before{content:'';position:absolute;top:33px;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-b),var(--gold-b),transparent)}
+.step-card{text-align:center;padding:2rem 1.1rem}
+.step-n{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-b);
+  background:rgba(201,168,76,.06);display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff);font-size:.9rem;font-weight:800;color:var(--gold);
+  margin:0 auto 1.1rem;position:relative;z-index:1}
+.step-card h3{font-size:.88rem;margin-bottom:.45rem}
+.step-card p{font-size:.78rem;color:var(--mu);line-height:1.6}
+
+/* ── Services ─────────────────────────────────────── */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.svc-card{position:relative;overflow:hidden}
+.svc-ico{width:42px;height:42px;border-radius:10px;background:var(--gold-g);
+  border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;
+  margin-bottom:1rem;font-size:1.1rem}
+.svc-card h3{font-size:.92rem;margin-bottom:.5rem}
+.svc-card p{font-size:.79rem;color:var(--mu);line-height:1.6}
+.svc-tag{margin-top:.65rem}
+.svc-glow{position:absolute;bottom:0;right:0;width:70px;height:70px;
+  background:radial-gradient(circle at 100% 100%,rgba(201,168,76,.06),transparent 70%);pointer-events:none}
+
+/* ── Performance ──────────────────────────────────── */
+.perf-section{background:var(--c2)}
+.perf-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.chart-box{background:rgba(12,10,5,.7);border:1px solid var(--gold-b);border-radius:var(--rl);padding:1.3rem}
+.chart-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.chart-lbl{font-family:var(--ff);font-size:.64rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}
+.chart-tabs{display:flex;gap:.22rem}
+.ctab{font-size:.65rem;padding:.2rem .55rem;border-radius:4px;border:1px solid var(--gold-b);color:var(--mu);cursor:pointer;transition:all var(--tr)}
+.ctab.on{background:var(--gold);color:var(--blk);border-color:var(--gold);font-weight:600}
+.chart-area{height:155px}
+.chart-area svg{width:100%;height:100%}
+.chart-leg{display:flex;gap:1.2rem;margin-top:.65rem}
+.cleg{display:flex;align-items:center;gap:.38rem;font-size:.67rem;color:var(--mu)}
+.cleg-line{display:block;width:15px;height:1.5px;border-radius:1px}
+.perf-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.1rem}
+.pk{background:rgba(201,168,76,.04);border:1px solid var(--gold-b);border-radius:var(--r);padding:.8rem}
+.pk .v{font-family:var(--ff);font-size:1.18rem;font-weight:800;color:var(--gold)}
+.pk .l{font-size:.65rem;color:var(--mu);margin-top:.1rem}
+.perf-right h2{margin-bottom:.9rem}
+.perf-right>p{color:var(--mu);font-size:.88rem;line-height:1.76;margin-bottom:1.3rem}
+.perf-list{list-style:none;margin-bottom:1.6rem}
+.perf-list li{display:flex;align-items:flex-start;gap:.6rem;padding:.52rem 0;
+  border-bottom:1px solid rgba(255,255,255,.04);font-size:.82rem;color:var(--ow)}
+.perf-list li::before{content:'◆';color:var(--gold);font-size:.44rem;margin-top:4px;flex-shrink:0}
+
+/* ── Funds ────────────────────────────────────────── */
+.funds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.fund-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.9rem}
+.fund-name{font-family:var(--ff);font-size:.95rem;font-weight:700}
+.fund-sub{font-size:.64rem;color:var(--mu);margin-top:.15rem;line-height:1.38}
+.fund-ret{font-family:var(--ff);font-size:1.7rem;font-weight:800;color:#00c35f;line-height:1;margin-bottom:.18rem}
+.fund-rl{font-size:.65rem;color:var(--mu)}
+.fund-bar-t{height:2.5px;background:rgba(255,255,255,.055);border-radius:2px;overflow:hidden;margin:.9rem 0 .3rem}
+.fund-bar-f{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));transform-origin:left;animation:barFill .8s ease-out forwards}
+.fund-regions{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.55rem}
+.fr{font-size:.6rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:.15rem .5rem;border-radius:3px;background:rgba(201,168,76,.07);
+  color:var(--gold-d);border:1px solid rgba(201,168,76,.13)}
+.fund-stats{display:flex;gap:1.1rem;margin-top:.8rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.05)}
+.fs .v{font-family:var(--ff);font-size:.84rem;font-weight:700}
+.fs .l{font-size:.62rem;color:var(--mu)}
+
+/* ── Markets ──────────────────────────────────────── */
+.markets-section{background:var(--c1)}
+.mkt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.mkt-card{padding:1.4rem}
+.mkt-flag{font-size:1.6rem;display:block;margin-bottom:.65rem}
+.mkt-name{font-family:var(--ff);font-size:.92rem;font-weight:700;margin-bottom:.25rem}
+.mkt-ex{font-size:.67rem;color:var(--mu);margin-bottom:.55rem;line-height:1.48}
+.mkt-bot{display:flex;align-items:center;justify-content:space-between}
+.mkt-aum{font-family:var(--ff);font-size:.95rem;font-weight:800;color:var(--gold)}
+
+/* ── Testimonials ─────────────────────────────────── */
+.testi-section{background:var(--c2)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.tq{font-size:1.7rem;color:var(--gold);opacity:.15;font-family:Georgia,serif;line-height:1;margin-bottom:.38rem}
+.tt{font-size:.82rem;color:var(--ow);line-height:1.72;margin-bottom:1.1rem;font-style:italic;opacity:.82}
+.ta{display:flex;align-items:center;gap:.65rem;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.05)}
+.tav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--c3),var(--gold-d));
+  display:flex;align-items:center;justify-content:center;font-family:var(--ff);
+  font-size:.78rem;font-weight:700;border:1px solid var(--gold-b);flex-shrink:0}
+.tn{font-family:var(--ff);font-size:.82rem;font-weight:700}
+.tit{font-size:.65rem;color:var(--mu)}
+
+/* ── CTA ──────────────────────────────────────────── */
+.cta-section{text-align:center;padding:6.5rem 0;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 65% 60% at 50% 50%,rgba(201,168,76,.055) 0%,transparent 68%);pointer-events:none}
+.cta-section h2{margin-bottom:.9rem}
+.cta-section>div>p{color:var(--mu);max-width:470px;margin:0 auto 2rem;font-size:.92rem}
+.cta-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.2rem}
+.cta-trust{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.3rem}
+.ct{display:flex;align-items:center;gap:.38rem;font-size:.72rem;color:var(--mu2)}
+.ct svg{color:var(--gold-d)}
+
+/* ══════════════════════════════════════════════════
+   FOOTER — Elite Investment Grade
+══════════════════════════════════════════════════ */
+.footer{
+  background:var(--c1);
+  border-top:1px solid var(--gold-b);
+}
+
+/* ── Main nav columns ── */
+.footer-top{padding:3rem 0 0}
+.footer-main{
+  display:grid;
+  grid-template-columns:1.7fr 1fr 1fr 1fr;
+  gap:2rem;
+  padding-bottom:2.4rem;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.fb-logo{
+  font-family:var(--ff);font-size:1.05rem;font-weight:800;
+  letter-spacing:-.02em;display:inline-block;margin-bottom:.65rem;
+}
+.fb-logo span{color:var(--gold)}
+.fb-logo sup{font-size:.38em;color:var(--gold-d);vertical-align:super;font-weight:600}
+.fb-desc{font-size:.77rem;color:var(--mu);line-height:1.68;max-width:210px;margin-bottom:.9rem}
+.fb-socials{display:flex;gap:.38rem}
+.fb-soc{
+  width:28px;height:28px;border-radius:5px;
+  background:var(--gold-g);border:1px solid var(--gold-b);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:.7rem;font-weight:700;transition:all var(--tr);
+}
+.fb-soc:hover{background:var(--gold);color:var(--blk);border-color:var(--gold);transform:translateY(-1px)}
+
+.fcol h5{
+  font-family:var(--ff);font-size:.58rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:.85rem;
+}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:.42rem}
+.fcol ul li a{
+  display:inline-flex;align-items:center;gap:.28rem;
+  font-size:.76rem;color:rgba(255,255,255,.4);transition:all var(--tr);
+}
+.fcol ul li a:hover{color:var(--gold-l);transform:translateX(2px)}
+.fcol ul li a svg{opacity:.38;flex-shrink:0}
+
+/* ── Newsletter — compact inline strip ── */
+.footer-nl{
+  border-top:1px solid rgba(255,255,255,.05);
+  border-bottom:1px solid rgba(255,255,255,.05);
+  padding:1.5rem 0;
+}
+.nl-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1.5rem;flex-wrap:wrap;
+}
+.nl-text h4{
+  font-family:var(--ff);font-size:.88rem;font-weight:700;
+  margin-bottom:.18rem;
+}
+.nl-text p{font-size:.75rem;color:var(--mu);line-height:1.5;margin:0}
+.nl-form{display:flex;gap:.42rem;flex-shrink:0}
+.nl-input{
+  width:clamp(120px,220px,100%);background:rgba(255,255,255,.04);
+  border:1px solid var(--gold-b);border-radius:6px;
+  padding:.5rem .82rem;color:var(--w);
+  font-family:var(--fb);font-size:.78rem;outline:none;
+  transition:border-color var(--tr);min-width:0;
+}
+.nl-input::placeholder{color:var(--mu2)}
+.nl-input:focus{border-color:var(--gold)}
+.nl-btn{
+  background:var(--gold);color:var(--blk);border:none;border-radius:6px;
+  padding:.5rem 1rem;font-family:var(--ff);font-size:.73rem;font-weight:700;
+  cursor:pointer;transition:all var(--tr);white-space:nowrap;
+}
+.nl-btn:hover{background:var(--gold-l)}
+
+/* ── Bottom bar ── */
+.footer-bottom{
+  padding:1.1rem 0;
+  display:flex;flex-direction:column;align-items:center;
+  gap:.7rem;
+  border-top:1px solid rgba(255,255,255,.05);
+  text-align:center;
+}
+.fb-copy{font-size:.68rem;color:var(--mu2)}
+.fb-copy a{color:var(--gold-d);transition:color var(--tr)}
+.fb-copy a:hover{color:var(--gold)}
+.fb-badges-inline{display:flex;gap:.38rem;flex-wrap:wrap;justify-content:center}
+.fbadge{
+  display:flex;align-items:center;gap:.28rem;
+  font-size:.6rem;color:var(--mu);
+  padding:.18rem .55rem;border-radius:4px;
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);
+}
+.fbadge svg{color:var(--gold-d);flex-shrink:0}
+.fb-links{display:flex;gap:1rem;justify-content:center}
+.fb-links a{font-size:.68rem;color:var(--mu2);transition:color var(--tr)}
+.fb-links a:hover{color:var(--gold-l)}
+.fregions{display:flex;gap:.32rem;flex-wrap:wrap}
+.freg{
+  font-size:.58rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:.14rem .48rem;border-radius:3px;border:1px solid rgba(201,168,76,.16);color:var(--mu);
+}
+
+/* ── Disclaimer ── */
+.footer-disc{
+  padding:.9rem 1.5rem;
+  background:rgba(0,0,0,.22);
+  border-top:1px solid rgba(255,255,255,.03);
+}
+.footer-disc p{
+  font-size:.6rem;color:var(--mu2);line-height:1.58;
+  max-width:1000px;margin:0 auto;text-align:center;
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE — DESKTOP ONLY FIRST
+══════════════════════════════════════════════════ */
+@media(max-width:1140px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-panel{display:none}
+}
+@media(max-width:1080px){
+  .nav-list{display:none}
+  .nav-glob{display:none}
+  .burger{display:flex}
+  .nav-logo{font-size:1rem}
+}
+@media(max-width:1024px){
+  .ai-grid,.perf-grid{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr 1fr 1fr;gap:1.6rem}
+  .footer-main .fb{grid-column:1/-1}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .mkt-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .steps-grid::before{display:none}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .funds-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:1fr}
+}
+
+/* ══════════════════════════════════════════════════
+   MOBILE — Advanced Investment Grade Layout
+══════════════════════════════════════════════════ */
+@media(max-width:768px){
+  section{padding:3.5rem 0;min-width:0}
+  .container{padding:0 1rem;min-width:0}
+
+  /* hero */
+  .hero{min-height:auto;padding:calc(88px + 2rem) 0 3rem;overflow:hidden}
+  .hero-inner{grid-template-columns:1fr;min-width:0}
+  .hero-pill{font-size:.58rem;padding:.26rem .7rem;letter-spacing:.09em}
+  .hero h1{font-size:clamp(1.55rem,7vw,2.2rem);word-break:break-word}
+  .hero-desc{font-size:.86rem;margin-bottom:1.6rem;max-width:100%}
+  .hero-btns{flex-direction:column;gap:.65rem}
+  .hero-btns .btn{width:100%;justify-content:center;padding:.8rem 1.4rem}
+  .hero-trust{gap:.7rem}
+  .trust-chip{font-size:.65rem}
+
+  /* stats — 2 col on mobile */
+  .stat-grid{grid-template-columns:repeat(2,1fr);gap:.4rem}
+  .stat-item+.stat-item::before{display:none}
+  .stat-item{background:rgba(201,168,76,.03);border:1px solid var(--gold-b);border-radius:var(--r);padding:.9rem .6rem}
+  .stat-n{font-size:1.6rem}
+  .stat-l{font-size:.6rem}
+  /* Full-row investor card on mobile */
+  .stat-item-full{flex-direction:column;gap:.8rem;padding:1.2rem}
+  .sif-number{font-size:2.2rem}
+  .sif-divider{width:60px;height:1px}
+  .sif-badges{gap:.4rem}
+
+  /* AI section */
+  .ai-grid{grid-template-columns:1fr;gap:2.5rem}
+  .ring-wrap{width:220px;height:220px;overflow:hidden}
+  .ring-r2{inset:18px}
+  .ring-r3{inset:36px}
+  .ring-r4{inset:54px}
+  .ring-core{inset:66px}
+  .rc-val{font-size:1.1rem}
+  .rnode{width:26px;height:26px;font-size:.6rem}
+  .ai-kpis{grid-template-columns:1fr 1fr}
+
+  /* steps — 1 col */
+  .steps-grid{grid-template-columns:1fr}
+  .step-card{padding:1.4rem 1.1rem;display:flex;align-items:flex-start;gap:1rem;text-align:left}
+  .step-n{margin:0;flex-shrink:0;width:38px;height:38px;font-size:.82rem}
+  .step-card h3{margin-bottom:.3rem}
+
+  /* services — 1 col */
+  .svc-grid{grid-template-columns:1fr}
+  .svc-card{display:flex;align-items:flex-start;gap:1rem}
+  .svc-ico{flex-shrink:0;margin-bottom:0;margin-top:2px}
+  .svc-card .svc-content{flex:1;min-width:0}
+
+  /* perf */
+  .perf-grid{grid-template-columns:1fr;gap:2.5rem}
+  .perf-kpis{grid-template-columns:repeat(2,1fr)}
+  .perf-right>p{font-size:.84rem}
+  .perf-list li{font-size:.78rem}
+
+  /* funds — 1 col */
+  .funds-grid{grid-template-columns:1fr}
+  .fund-stats{flex-wrap:wrap;gap:.8rem}
+
+  /* markets — 2 col */
+  .mkt-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* testimonials */
+  .testi-grid{grid-template-columns:1fr}
+
+  /* CTA */
+  .cta-section{padding:4rem 0}
+  .cta-btns{flex-direction:column;align-items:center}
+  .cta-btns .btn{width:100%;max-width:320px;justify-content:center}
+  .cta-trust{gap:.9rem;justify-content:flex-start}
+
+  /* footer */
+  .footer-top{padding:2.2rem 0 0}
+  .footer-main{grid-template-columns:1fr;gap:1.5rem;text-align:center}
+  .footer-main .fb{grid-column:1;text-align:center}
+  .fb-desc{max-width:100%;margin:0 auto .9rem}
+  .fcol{text-align:center}
+  .fcol h5{text-align:center;margin-bottom:.65rem}
+  .fcol ul li a{justify-content:center}
+  /* newsletter */
+  .nl-inner{flex-direction:column;align-items:center;text-align:center;gap:.75rem}
+  .nl-text{text-align:center}
+  .nl-form{flex-direction:column;width:100%;align-items:center}
+  .nl-input{width:100%}
+  .nl-btn{width:100%}
+  /* bottom badges wrap cleanly — already centred by default */
+  .fb-badges-inline{gap:.3rem;justify-content:center}
+  .fbadge{font-size:.56rem;padding:.15rem .45rem}
+  .fb-copy{text-align:center}
+  .fb-links{justify-content:center}
+  /* disclaimer */
+  .footer-disc{padding:.85rem 1rem}
+  .footer-disc p{text-align:center}
+
+  /* sec-head */
+  .sec-head{margin-bottom:2.5rem}
+  .sec-head p{font-size:.86rem}
+}
+
+@media(max-width:480px){
+  .hero h1{font-size:clamp(1.45rem,8vw,1.9rem)}
+  .hero-pill{font-size:.54rem;letter-spacing:.07em;padding:.24rem .65rem}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .sif-badges{display:none}
+  .ai-kpis{grid-template-columns:1fr 1fr}
+  .perf-kpis{grid-template-columns:1fr 1fr}
+  .mkt-grid{grid-template-columns:1fr}
+  .funds-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  /* ring even smaller on tiny phones */
+  .ring-wrap{width:190px;height:190px}
+  .ring-core{inset:58px}
+  .rc-val{font-size:1rem}
+  /* footer disc smaller text */
+  .footer-disc p{font-size:.57rem}
+  /* newsletter strip stacks cleanly */
+  .nl-text h4{font-size:.82rem}
+  .nl-text p{font-size:.7rem}
+}
+
+@media(max-width:360px){
+  .container{padding:0 .75rem}
+  .hero h1{font-size:clamp(1.35rem,9vw,1.75rem)}
+  .ring-wrap{width:170px;height:170px}
+  .ring-core{inset:52px}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .mkt-grid{grid-template-columns:1fr}
+  .step-card{padding:1.1rem .85rem}
+  .fbadge{font-size:.52rem;padding:.12rem .38rem}
+}
+</style>
+<style>
+/* ── INNER PAGE SHARED STYLES ────────────────── */
+.page-hero{padding:9.5rem 0 4rem;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(201,168,76,.07) 0%,transparent 65%);pointer-events:none}
+.page-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.015) 1px,transparent 1px);background-size:80px 80px;pointer-events:none}
+.page-hero-inner{position:relative;z-index:2;max-width:780px}
+.page-crumb{display:flex;align-items:center;gap:.45rem;font-size:.7rem;color:var(--mu);margin-bottom:1.1rem;flex-wrap:wrap}
+.page-crumb a{color:var(--gold-d);transition:color var(--tr)}
+.page-crumb a:hover{color:var(--gold)}
+.page-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.16);border-radius:100px;padding:.28rem .85rem;margin-bottom:1.2rem;font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.page-hero h1{margin-bottom:1rem;font-size:clamp(2rem,5vw,3.4rem)}
+.page-hero p{color:var(--mu);font-size:.97rem;max-width:580px;line-height:1.76}
+
+.prose h2{font-size:clamp(1.3rem,2.5vw,1.9rem);margin:2rem 0 .75rem;color:var(--w)}
+.prose h3{font-size:1.05rem;margin:1.4rem 0 .45rem;color:var(--ow)}
+.prose p{color:var(--mu);font-size:.9rem;line-height:1.76;margin-bottom:.85rem}
+.prose ul{list-style:none;margin-bottom:1rem}
+.prose ul li{display:flex;align-items:flex-start;gap:.6rem;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.86rem;color:var(--ow)}
+.prose ul li::before{content:'◆';color:var(--gold);font-size:.44rem;margin-top:4px;flex-shrink:0}
+.prose ul li strong{color:var(--gold-l)}
+.prose a{color:var(--gold-d);transition:color var(--tr)}
+.prose a:hover{color:var(--gold)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+
+.page-section{padding:5rem 0}
+.page-section-alt{padding:5rem 0;background:var(--c1)}
+.page-section-dark{padding:5rem 0;background:var(--c2)}
+
+.inner-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.8rem}
+.inner-stat{background:rgba(201,168,76,.04);border:1px solid var(--gold-b);border-radius:10px;padding:1.1rem;text-align:center}
+.is-val{font-family:var(--ff);font-size:1.5rem;font-weight:800;color:var(--gold);display:block;line-height:1}
+.is-lbl{font-size:.65rem;color:var(--mu);letter-spacing:.07em;text-transform:uppercase;margin-top:.28rem;display:block}
+
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:.4rem;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--gold),rgba(201,168,76,.08))}
+.tl-item{position:relative;padding:0 0 2rem 1.8rem}
+.tl-dot{position:absolute;left:-1.65rem;top:.3rem;width:16px;height:16px;border-radius:50%;background:var(--blk);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center}
+.tl-dot::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);display:block}
+.tl-year{font-family:var(--ff);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.28rem}
+.tl-title{font-family:var(--ff);font-size:.97rem;font-weight:700;margin-bottom:.38rem}
+.tl-text{font-size:.82rem;color:var(--mu);line-height:1.63}
+
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.team-card{text-align:center;padding:1.7rem 1.3rem}
+.team-avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--c3),var(--gold-d));margin:0 auto .9rem;border:2px solid var(--gold-b);display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:1.2rem;font-weight:800;color:var(--gold-l)}
+.team-name{font-family:var(--ff);font-size:.9rem;font-weight:700;margin-bottom:.22rem}
+.team-title{font-size:.68rem;color:var(--gold);margin-bottom:.45rem;letter-spacing:.03em}
+.team-bio{font-size:.76rem;color:var(--mu);line-height:1.58}
+.team-links{display:flex;gap:.35rem;justify-content:center;margin-top:.6rem}
+.team-link{width:26px;height:26px;border-radius:5px;background:var(--gold-g);border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;font-size:.66rem;transition:all var(--tr)}
+.team-link:hover{background:var(--gold);color:var(--blk)}
+
+.faq-item{border-bottom:1px solid rgba(201,168,76,.1);overflow:hidden}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;cursor:pointer;font-family:var(--ff);font-size:.92rem;font-weight:600;color:var(--ow);transition:color var(--tr)}
+.faq-q:hover{color:var(--gold-l)}
+.faq-icon{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all var(--tr);color:var(--gold)}
+.faq-item.open .faq-icon{background:var(--gold);color:var(--blk);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:1rem}
+.faq-a p{font-size:.86rem;color:var(--mu);line-height:1.7}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form-group{display:flex;flex-direction:column;gap:.35rem}
+.form-group.full{grid-column:1/-1}
+.form-label{font-family:var(--ff);font-size:.64rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.form-input,.form-select,.form-textarea{background:rgba(255,255,255,.04);border:1px solid var(--gold-b);border-radius:7px;padding:.62rem .9rem;color:var(--w);font-family:var(--fb);font-size:.86rem;outline:none;transition:border-color var(--tr);width:100%}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--mu2)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold)}
+.form-textarea{resize:vertical;min-height:110px}
+.form-select option{background:var(--c1);color:var(--w)}
+
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.insight-tag{font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.18);padding:.16rem .52rem;border-radius:100px;display:inline-block;margin-bottom:.7rem}
+.insight-date{font-size:.66rem;color:var(--mu);margin-bottom:.45rem}
+.insight-title{font-family:var(--ff);font-size:.97rem;font-weight:700;margin-bottom:.45rem;line-height:1.34}
+.insight-excerpt{font-size:.78rem;color:var(--mu);line-height:1.6;margin-bottom:.85rem}
+
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.2rem}
+.dash-kpi{background:rgba(14,12,7,.78);border:1px solid var(--gold-b);border-radius:11px;padding:1.1rem;position:relative;overflow:hidden}
+.dash-kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.45}
+.dk-label{font-size:.6rem;color:var(--mu);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem}
+.dk-val{font-family:var(--ff);font-size:1.45rem;font-weight:800;color:var(--gold);line-height:1}
+.dk-sub{font-size:.6rem;color:#00c35f;margin-top:.18rem}
+.dk-dn{color:#e05555 !important}
+
+.legal-toc{background:rgba(14,12,7,.6);border:1px solid var(--gold-b);border-radius:11px;padding:1.3rem;margin-bottom:2.2rem}
+.legal-toc h4{font-family:var(--ff);font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.legal-toc ol{padding-left:1.1rem}
+.legal-toc ol li{font-size:.8rem;color:var(--mu);margin-bottom:.3rem}
+.legal-toc ol li a{color:var(--mu);transition:color var(--tr)}
+.legal-toc ol li a:hover{color:var(--gold-l)}
+
+.job-card{cursor:pointer}
+.job-dept{font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.job-title{font-family:var(--ff);font-size:.97rem;font-weight:700;margin-bottom:.35rem}
+.job-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.job-tag{font-size:.64rem;color:var(--mu);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:.15rem .5rem;border-radius:3px}
+.job-desc{font-size:.8rem;color:var(--mu);line-height:1.6}
+
+.feature-item{display:flex;align-items:flex-start;gap:.75rem;padding:1rem;background:rgba(201,168,76,.03);border:1px solid var(--gold-b);border-radius:9px}
+.feature-ico{width:34px;height:34px;border-radius:7px;background:rgba(201,168,76,.08);border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.feature-title{font-family:var(--ff);font-size:.87rem;font-weight:700;margin-bottom:.25rem}
+.feature-desc{font-size:.76rem;color:var(--mu);line-height:1.56}
+
+.perf-table{width:100%;border-collapse:collapse}
+.perf-table th{font-family:var(--ff);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);text-align:left;padding:.65rem .75rem;border-bottom:1px solid var(--gold-b)}
+.perf-table td{font-size:.82rem;color:var(--ow);padding:.65rem .75rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.perf-table tr:hover td{background:rgba(201,168,76,.025)}
+.td-gold{font-family:var(--ff);font-weight:700;color:var(--gold) !important}
+.td-up{color:#00c35f;font-weight:600}
+.td-dn{color:#e05555;font-weight:600}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold-b),transparent)}
+
+/* ══ HERO TAGLINE STACK ═══════════════════════════════════════ */
+@keyframes heroRevealUp{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes goldShimmer{
+  0%{background-position:-300% center}
+  100%{background-position:300% center}
+}
+@keyframes goldGlow{
+  0%,100%{text-shadow:0 0 18px rgba(201,168,76,.18),0 2px 8px rgba(0,0,0,.4)}
+  50%{text-shadow:0 0 36px rgba(232,204,114,.42),0 0 60px rgba(201,168,76,.18),0 2px 8px rgba(0,0,0,.4)}
+}
+@keyframes syGoldSlide{
+  from{opacity:0;transform:translateX(-14px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+.hero-tagline-stack{
+  display:flex;flex-direction:column;gap:.18em;
+  margin-bottom:1rem;
+  line-height:1.08;
+}
+
+/* "Built by Quants." — pure white, fades up */
+.hts-white{
+  color:var(--w);
+  display:block;
+  animation:heroRevealUp .7s .1s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* "Validated by Markets." — animated gold shimmer */
+.hts-gold{
+  display:block;
+  background:linear-gradient(
+    100deg,
+    var(--gold-d) 0%,
+    var(--gold) 30%,
+    var(--gold-l) 50%,
+    var(--gold) 70%,
+    var(--gold-d) 100%
+  );
+  background-size:300% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:
+    heroRevealUp .7s .28s cubic-bezier(.22,1,.36,1) both,
+    goldShimmer 4s 1s linear infinite;
+}
+
+/* ══ SIX YEARS HEADING ════════════════════════════════════════ */
+.six-years-heading{
+  display:inline;
+}
+/* "Six Years of" — white */
+.sy-white{
+  color:var(--w);
+}
+/* "Continuous Innovation" — animated gold shimmer + glow */
+.sy-gold{
+  background:linear-gradient(
+    100deg,
+    var(--gold-d) 0%,
+    var(--gold) 28%,
+    var(--gold-l) 50%,
+    var(--gold) 72%,
+    var(--gold-d) 100%
+  );
+  background-size:280% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:goldShimmer 3.5s linear infinite, goldGlow 3s ease-in-out infinite;
+  /* goldGlow uses text-shadow which only shows on non-clip fallback;
+     augment with filter for WebKit clip path */
+  filter:drop-shadow(0 0 8px rgba(201,168,76,.22));
+  display:inline-block;
+}
+
+/* ══ PREMIUM ADDITIONS ════════════════════════════════════════ */
+
+/* Leadership Showcase */
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotate(0deg)}33%{transform:translateY(-6px) rotate(.3deg)}66%{transform:translateY(-3px) rotate(-.2deg)}}
+@keyframes avatarGlow{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.0),0 4px 24px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(201,168,76,.06),0 4px 24px rgba(0,0,0,.5)}}
+@keyframes statCountUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lineGrow{from{width:0}to{width:100%}}
+@keyframes dotPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}
+@keyframes hexSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes matrixRain{0%{opacity:0;transform:translateY(-20px)}20%{opacity:1}80%{opacity:.5}100%{opacity:0;transform:translateY(60px)}}
+@keyframes techPulse{0%,100%{opacity:.4;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.02)}}
+@keyframes awardShimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes heatCell{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes quoteSlide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes rotateSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.4);opacity:1}}
+
+/* ── LEADERSHIP SECTION ───────────────────────────── */
+.leadership-section{background:var(--c1);overflow:hidden;position:relative}
+.leadership-section::before{content:'';position:absolute;top:-120px;right:-120px;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(201,168,76,.04) 0%,transparent 65%);pointer-events:none}
+.leader-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.leader-card{background:rgba(10,9,5,.9);border:1px solid rgba(201,168,76,.12);border-radius:16px;
+  padding:1.8rem 1.4rem;text-align:center;position:relative;overflow:hidden;cursor:pointer;
+  transition:all .4s cubic-bezier(.4,0,.2,1)}
+.leader-card::before{content:'';position:absolute;top:0;left:0;right:0;height:120px;
+  background:linear-gradient(180deg,rgba(201,168,76,.04) 0%,transparent 100%);pointer-events:none}
+.leader-card::after{content:'';position:absolute;bottom:-1px;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s ease}
+.leader-card:hover{border-color:rgba(201,168,76,.32);transform:translateY(-6px);
+  box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(201,168,76,.06)}
+.leader-card:hover::after{opacity:1}
+.leader-avatar-wrap{position:relative;width:80px;height:80px;margin:0 auto 1.1rem}
+.leader-avatar{width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--c3) 0%,var(--gold-d) 60%,var(--gold) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff);font-size:1.35rem;font-weight:800;color:var(--gold-l);
+  border:2px solid rgba(201,168,76,.28);animation:avatarGlow 4s ease-in-out infinite;
+  position:relative;z-index:1}
+.leader-ring{position:absolute;inset:-5px;border-radius:50%;
+  border:1px dashed rgba(201,168,76,.18);animation:rotateSlow 12s linear infinite}
+.leader-ring::after{content:'';position:absolute;top:-3px;left:50%;width:6px;height:6px;
+  background:var(--gold);border-radius:50%;transform:translateX(-50%);
+  box-shadow:0 0 8px rgba(201,168,76,.6)}
+.leader-name{font-family:var(--ff);font-size:.95rem;font-weight:800;color:var(--w);margin-bottom:.22rem}
+.leader-title{font-size:.68rem;color:var(--gold);letter-spacing:.06em;margin-bottom:.5rem;text-transform:uppercase}
+.leader-prev{font-size:.68rem;color:var(--mu);margin-bottom:.75rem;line-height:1.48}
+.leader-tags{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:center;margin-bottom:.85rem}
+.ltag{font-size:.58rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:.18rem .52rem;border-radius:3px;background:rgba(201,168,76,.07);
+  color:var(--gold-d);border:1px solid rgba(201,168,76,.14)}
+.leader-stat{font-family:var(--ff);font-size:1.1rem;font-weight:800;color:var(--gold);
+  border-top:1px solid rgba(255,255,255,.05);padding-top:.65rem;margin-top:.1rem}
+.leader-stat-l{font-size:.6rem;color:var(--mu);margin-top:.1rem}
+.leader-hover-panel{position:absolute;inset:0;background:rgba(5,4,2,.96);border-radius:16px;
+  padding:1.4rem;display:flex;flex-direction:column;justify-content:center;
+  opacity:0;transform:translateY(12px);transition:all .35s ease;pointer-events:none}
+.leader-card:hover .leader-hover-panel{opacity:1;transform:translateY(0);pointer-events:auto}
+.lhp-quote{font-size:.79rem;color:var(--ow);font-style:italic;line-height:1.68;margin-bottom:1rem;
+  position:relative;padding-left:1.1rem}
+.lhp-quote::before{content:'"';position:absolute;left:0;top:-.2rem;font-size:1.8rem;
+  color:var(--gold);opacity:.3;font-family:Georgia,serif;line-height:1}
+.lhp-links{display:flex;gap:.5rem;justify-content:center}
+.lhp-link{width:30px;height:30px;border-radius:6px;background:rgba(201,168,76,.08);
+  border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;transition:all .25s ease;text-decoration:none}
+.lhp-link:hover{background:var(--gold);color:var(--blk)}
+.lhp-edu{font-size:.72rem;color:var(--gold-l);font-weight:600;margin-bottom:.65rem;text-align:center}
+
+/* ── TECHNOLOGY ENGINE DEEP DIVE ──────────────────── */
+.engine-section{background:var(--c2);position:relative;overflow:hidden}
+.engine-section::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(201,168,76,.008) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(201,168,76,.008) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.engine-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:center}
+.engine-viz{position:relative;height:420px;display:flex;align-items:center;justify-content:center}
+.engine-orb-wrap{position:relative;width:280px;height:280px}
+.engine-orb-core{position:absolute;inset:60px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,rgba(201,168,76,.18) 0%,rgba(201,168,76,.06) 45%,transparent 70%);
+  border:1px solid rgba(201,168,76,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;
+  box-shadow:0 0 60px rgba(201,168,76,.1),inset 0 0 30px rgba(201,168,76,.04)}
+.eoc-model{font-size:.52rem;color:var(--gold-d);letter-spacing:.18em;text-transform:uppercase}
+.eoc-val{font-family:var(--ff);font-size:1.6rem;font-weight:800;color:var(--gold);
+  text-shadow:0 0 24px rgba(201,168,76,.5);line-height:1}
+.eoc-sub{font-size:.58rem;color:#00c35f;letter-spacing:.06em}
+.engine-orbit{position:absolute;inset:0;border-radius:50%}
+.eo-1{border:1px solid rgba(201,168,76,.18);animation:rotateSlow 8s linear infinite}
+.eo-1::before{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;
+  background:var(--gold);border-radius:50%;transform:translateX(-50%);
+  box-shadow:0 0 12px rgba(201,168,76,.8)}
+.eo-2{inset:20px;border:1px dashed rgba(201,168,76,.1);animation:rotateSlow 14s linear infinite reverse}
+.eo-2::after{content:'';position:absolute;bottom:-3px;right:18%;width:6px;height:6px;
+  background:rgba(201,168,76,.6);border-radius:50%;box-shadow:0 0 8px rgba(201,168,76,.5)}
+.eo-3{inset:38px;border:1px solid rgba(201,168,76,.06);animation:rotateSlow 22s linear infinite}
+.engine-satellite{position:absolute;width:48px;height:48px;top:50%;left:50%;
+  background:rgba(8,7,4,.92);border:1px solid var(--gold-b);border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12rem;
+  font-size:.7rem;transform:translate(-50%,-50%);transition:all .3s ease;cursor:pointer}
+.engine-satellite:hover{border-color:var(--gold);box-shadow:0 0 20px rgba(201,168,76,.2)}
+.es-label{font-size:.46rem;color:var(--mu);letter-spacing:.08em;text-transform:uppercase}
+.es-1{animation:nodeOrbit1 10s linear infinite}
+.es-2{animation:nodeOrbit2 15s .5s linear infinite}
+.es-3{animation:nodeOrbit1 13s 1s linear infinite reverse}
+.es-4{animation:nodeOrbit2 18s 2s linear infinite reverse}
+/* Floating stat chips around orb */
+.efc{position:absolute;background:rgba(8,7,4,.9);border:1px solid var(--gold-b);
+  border-radius:8px;padding:.55rem .8rem;white-space:nowrap;backdrop-filter:blur(10px)}
+.efc-v{font-family:var(--ff);font-size:.92rem;font-weight:800;color:var(--gold);line-height:1}
+.efc-l{font-size:.56rem;color:var(--mu);letter-spacing:.06em;text-transform:uppercase;margin-top:.1rem}
+.efc-1{top:0;right:-20px;animation:floatY 7s ease-in-out infinite}
+.efc-2{bottom:20px;left:-30px;animation:floatY 9s .5s ease-in-out infinite}
+.efc-3{bottom:-10px;right:0;animation:floatY 8s 1s ease-in-out infinite}
+
+.engine-metrics{display:flex;flex-direction:column;gap:1rem}
+.em-header{margin-bottom:.3rem}
+.em-header h2{margin-bottom:.6rem}
+.em-header p{color:var(--mu);font-size:.9rem;line-height:1.76;margin-bottom:1.4rem}
+.em-bar-group{display:flex;flex-direction:column;gap:.75rem}
+.em-bar-item{display:grid;grid-template-columns:160px 1fr 60px;align-items:center;gap:.8rem}
+.em-bar-label{font-size:.73rem;color:var(--ow);font-weight:500}
+.em-bar-track{height:6px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;position:relative}
+.em-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));
+  width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1);animation:techPulse 3s ease-in-out infinite}
+.em-bar-val{font-family:var(--ff);font-size:.78rem;font-weight:700;color:var(--gold);text-align:right}
+.em-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.3rem}
+.em-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .75rem;
+  border-radius:100px;font-size:.66rem;font-weight:600;letter-spacing:.04em;
+  background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.18);color:var(--gold-d)}
+.em-pill::before{content:'●';font-size:.5rem;color:#00c35f}
+
+/* ── AWARDS & RECOGNITION ─────────────────────────── */
+.awards-section{background:var(--blk);position:relative;overflow:hidden}
+.awards-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:800px;height:300px;background:radial-gradient(ellipse,rgba(201,168,76,.03) 0%,transparent 70%);
+  pointer-events:none}
+.awards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-bottom:2.5rem}
+.award-card{background:rgba(10,9,5,.8);border:1px solid rgba(201,168,76,.12);border-radius:14px;
+  padding:1.8rem 1.5rem;text-align:center;position:relative;overflow:hidden;transition:all .35s ease}
+.award-card::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:120px;height:120px;background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);pointer-events:none}
+.award-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-4px);
+  box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px rgba(201,168,76,.06)}
+.award-year{font-family:var(--ff);font-size:.6rem;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold-d);margin-bottom:.7rem;display:block}
+.award-icon{font-size:2.2rem;margin-bottom:.8rem;display:block;
+  filter:drop-shadow(0 0 8px rgba(201,168,76,.3))}
+.award-name{font-family:var(--ff);font-size:.95rem;font-weight:700;color:var(--w);
+  margin-bottom:.35rem;line-height:1.3}
+.award-org{font-size:.7rem;color:var(--mu);letter-spacing:.04em}
+.award-shimmer{position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  background-size:200% auto;animation:awardShimmer 3s linear infinite;opacity:.5}
+.awards-logos{display:flex;align-items:center;justify-content:center;gap:2.5rem;
+  flex-wrap:wrap;padding:2rem;background:rgba(201,168,76,.02);border:1px solid var(--gold-b);
+  border-radius:12px}
+.award-logo-item{font-family:var(--ff);font-size:.72rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--mu2);opacity:.6;transition:opacity .25s ease;cursor:default}
+.award-logo-item:hover{opacity:1;color:var(--gold-d)}
+
+/* ── PERFORMANCE HEATMAP ──────────────────────────── */
+.heatmap-section{background:var(--c1);position:relative}
+.heatmap-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;
+  border:1px solid var(--gold-b);background:rgba(10,9,5,.8)}
+.heatmap-table{width:100%;border-collapse:collapse;min-width:700px}
+.heatmap-table th{font-family:var(--ff);font-size:.6rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--mu);padding:.8rem .9rem;border-bottom:1px solid var(--gold-b);
+  text-align:center;white-space:nowrap}
+.heatmap-table th:first-child{text-align:left;width:120px}
+.heatmap-table td{padding:.62rem .6rem;border-bottom:1px solid rgba(255,255,255,.03);
+  text-align:center;font-family:var(--ff);font-size:.78rem;font-weight:700;
+  transition:all .2s ease;cursor:default;position:relative}
+.heatmap-table td:first-child{text-align:left;font-size:.72rem;color:var(--mu);
+  font-weight:500;font-family:var(--fb);padding-left:.9rem}
+.heatmap-table tr:last-child td{border-bottom:none}
+.heatmap-table tr:hover td:not(:first-child){filter:brightness(1.2)}
+.hc-pos-hi{background:rgba(0,195,95,.22);color:#00e070}
+.hc-pos-md{background:rgba(0,195,95,.12);color:#00c35f}
+.hc-pos-lo{background:rgba(0,195,95,.06);color:rgba(0,195,95,.75)}
+.hc-neg-lo{background:rgba(224,85,85,.06);color:rgba(224,85,85,.75)}
+.hc-neg-md{background:rgba(224,85,85,.13);color:#e05555}
+.hc-neg-hi{background:rgba(224,85,85,.24);color:#ff4444}
+.hc-neu{background:rgba(201,168,76,.06);color:var(--gold-d)}
+.heatmap-legend{display:flex;align-items:center;gap:.5rem;margin-top:.85rem;justify-content:flex-end;flex-wrap:wrap}
+.hl-item{display:flex;align-items:center;gap:.3rem;font-size:.62rem;color:var(--mu)}
+.hl-swatch{width:12px;height:12px;border-radius:2px}
+
+/* ── INVESTOR TESTIMONIALS ────────────────────────── */
+.testi-premium{background:var(--c2);position:relative;overflow:hidden}
+.testi-premium::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-b),transparent)}
+.testi-carousel{position:relative;overflow:hidden}
+.testi-track{display:flex;gap:1.1rem;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.testi-slide{flex:0 0 calc(33.333% - .75rem);min-width:0}
+.testi-premium-card{background:rgba(12,10,6,.85);border:1px solid rgba(201,168,76,.12);
+  border-radius:16px;padding:2rem 1.7rem;height:100%;position:relative;overflow:hidden;
+  transition:all .35s ease}
+.testi-premium-card::before{content:'❝';position:absolute;top:1rem;right:1.2rem;
+  font-size:4rem;color:rgba(201,168,76,.06);font-family:Georgia,serif;line-height:1;
+  pointer-events:none}
+.testi-premium-card:hover{border-color:rgba(201,168,76,.25);
+  box-shadow:0 16px 45px rgba(0,0,0,.4),0 0 25px rgba(201,168,76,.04)}
+.tpc-stars{display:flex;gap:.2rem;margin-bottom:.9rem}
+.tpc-star{color:var(--gold);font-size:.75rem}
+.tpc-text{font-size:.84rem;color:var(--ow);line-height:1.74;font-style:italic;
+  margin-bottom:1.2rem;opacity:.88}
+.tpc-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.15),transparent);margin-bottom:1rem}
+.tpc-author{display:flex;align-items:center;gap:.75rem}
+.tpc-avatar{width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--c3),var(--gold-d));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff);font-size:.86rem;font-weight:800;color:var(--gold-l);
+  border:1.5px solid var(--gold-b);flex-shrink:0}
+.tpc-name{font-family:var(--ff);font-size:.85rem;font-weight:700;color:var(--w)}
+.tpc-role{font-size:.66rem;color:var(--mu);margin-top:.1rem}
+.tpc-fund{display:inline-block;font-size:.58rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--gold-d);background:rgba(201,168,76,.07);
+  border:1px solid rgba(201,168,76,.16);padding:.12rem .48rem;border-radius:3px;margin-top:.28rem}
+.testi-controls{display:flex;align-items:center;justify-content:space-between;margin-top:1.8rem}
+.testi-dots{display:flex;gap:.5rem}
+.tdot{width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,.18);
+  transition:all .3s ease;cursor:pointer}
+.tdot.active{background:var(--gold);width:20px;border-radius:3px}
+.testi-arrows{display:flex;gap:.55rem}
+.tarrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold-b);
+  background:transparent;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .25s ease;color:var(--mu);font-size:.9rem}
+.tarrow:hover{background:var(--gold);border-color:var(--gold);color:var(--blk)}
+
+/* ── ESG & TRANSPARENCY STRIP ─────────────────────── */
+.esg-strip{background:linear-gradient(135deg,rgba(10,9,5,1) 0%,rgba(16,14,8,1) 50%,rgba(10,9,5,1) 100%);
+  border-top:1px solid var(--gold-b);border-bottom:1px solid var(--gold-b);padding:2.8rem 0}
+.esg-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.esg-item{text-align:center;padding:1rem;position:relative}
+.esg-item+.esg-item::before{content:'';position:absolute;left:0;top:15%;bottom:15%;
+  width:1px;background:var(--gold-b)}
+.esg-icon{font-size:1.6rem;margin-bottom:.6rem;display:block;
+  filter:drop-shadow(0 0 6px rgba(201,168,76,.2))}
+.esg-val{font-family:var(--ff);font-size:1.2rem;font-weight:800;color:var(--gold);display:block;line-height:1}
+.esg-lbl{font-size:.62rem;color:var(--mu);letter-spacing:.07em;text-transform:uppercase;
+  margin-top:.28rem;display:block}
+.esg-sub{font-size:.58rem;color:#00c35f;margin-top:.1rem;display:block}
+
+/* ── RESPONSIVE ADDITIONS ─────────────────────────── */
+@media(max-width:1024px){
+  .leader-grid{grid-template-columns:repeat(2,1fr)}
+  .engine-grid{grid-template-columns:1fr}
+  .engine-viz{height:280px}
+  .awards-grid{grid-template-columns:repeat(2,1fr)}
+  .esg-inner{grid-template-columns:repeat(3,1fr)}
+  .esg-item:nth-child(4)::before,.esg-item:nth-child(1)::before{display:none}
+}
+@media(max-width:768px){
+  .leader-grid{grid-template-columns:repeat(2,1fr)}
+  .leader-hover-panel{display:none}
+  .engine-orb-wrap{width:200px;height:200px}
+  .awards-grid{grid-template-columns:1fr}
+  .esg-inner{grid-template-columns:repeat(2,1fr)}
+  .esg-item:nth-child(5){display:none}
+  .testi-slide{flex:0 0 100%}
+  .em-bar-item{grid-template-columns:120px 1fr 50px}
+}
+@media(max-width:480px){
+  .leader-grid{grid-template-columns:1fr 1fr}
+  .leader-card{padding:1.2rem .8rem}
+  .leader-avatar{width:62px;height:62px;font-size:1.05rem}
+  .leader-avatar-wrap{width:62px;height:62px}
+  .esg-inner{grid-template-columns:1fr 1fr}
+  .esg-item:nth-child(5){display:none}
+}
+
+@media(max-width:1024px){.four-col{grid-template-columns:repeat(2,1fr)}.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.three-col{grid-template-columns:repeat(2,1fr)}.insight-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  .page-hero{padding:7.5rem 0 3rem}
+  .two-col,.three-col,.insight-grid,.four-col,.team-grid,.form-grid{grid-template-columns:1fr}
+  .dash-grid{grid-template-columns:repeat(2,1fr)}
+  .inner-stats{grid-template-columns:repeat(2,1fr)}
+  .page-section,.page-section-alt,.page-section-dark{padding:3.5rem 0}
+}
+@media(max-width:480px){.dash-grid{grid-template-columns:1fr}.inner-stats{grid-template-columns:1fr}}
+
+/* ══════════════════════════════════════════════════
+   PRESS & MEDIA SECTION
+══════════════════════════════════════════════════ */
+.press-section{
+  background:linear-gradient(180deg,var(--c2) 0%,rgba(10,9,5,.95) 100%);
+  position:relative;overflow:hidden;
+}
+.press-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(201,168,76,.04) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+/* ── Featured story ──────────────────────────── */
+.press-feature{
+  position:relative;
+  background:linear-gradient(135deg,rgba(18,15,8,.95) 0%,rgba(22,18,10,.9) 100%);
+  border:1px solid rgba(201,168,76,.22);
+  border-radius:20px;padding:2.4rem 2.5rem;
+  overflow:hidden;
+  transition:all .35s ease;
+}
+.press-feature::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent 0%,var(--gold-d) 20%,var(--gold) 50%,var(--gold-d) 80%,transparent 100%);
+}
+.press-feature::after{
+  content:'';position:absolute;bottom:-60px;right:-60px;
+  width:220px;height:220px;
+  background:radial-gradient(circle,rgba(201,168,76,.05) 0%,transparent 70%);
+  pointer-events:none;
+}
+.press-feature:hover{
+  border-color:rgba(201,168,76,.38);
+  box-shadow:0 24px 70px rgba(0,0,0,.45),0 0 40px rgba(201,168,76,.06);
+  transform:translateY(-3px);
+}
+.press-feature-tag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--ff);font-size:.58rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--blk);background:var(--gold);
+  padding:.22rem .75rem;border-radius:4px;
+  margin-bottom:1.5rem;
+}
+.press-feature-inner{
+  display:grid;grid-template-columns:1fr auto;
+  gap:3rem;align-items:center;
+}
+.press-pub-badge{
+  display:flex;align-items:center;gap:.75rem;margin-bottom:.9rem;
+}
+.ppb-name{
+  font-family:var(--ff);font-size:.78rem;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold);
+}
+.ppb-date{
+  font-size:.67rem;color:var(--mu);
+  padding:.15rem .55rem;border-radius:3px;
+  border:1px solid rgba(201,168,76,.16);
+}
+.press-feature-title{
+  font-family:var(--ff);font-size:clamp(1rem,2.2vw,1.38rem);
+  font-weight:700;color:var(--w);line-height:1.25;
+  margin-bottom:.85rem;
+}
+.press-feature-excerpt{
+  font-size:.84rem;color:var(--mu);line-height:1.8;
+  max-width:620px;margin-bottom:1.2rem;
+}
+.press-feature-meta{
+  display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;
+}
+.pfm-author{font-size:.72rem;color:var(--mu2);font-style:italic}
+.pfm-link{
+  font-family:var(--ff);font-size:.72rem;font-weight:700;
+  color:var(--gold);letter-spacing:.04em;
+  transition:color var(--tr),gap var(--tr);
+}
+.pfm-link:hover{color:var(--gold-l)}
+
+/* Stat block in featured article */
+.press-stat-block{
+  display:flex;flex-direction:column;gap:1rem;
+  min-width:140px;
+}
+.psb-item{
+  text-align:center;
+  background:rgba(201,168,76,.05);
+  border:1px solid rgba(201,168,76,.16);
+  border-radius:10px;padding:.85rem 1.1rem;
+  position:relative;overflow:hidden;
+}
+.psb-item::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-b),transparent);
+}
+.psb-v{
+  display:block;font-family:var(--ff);
+  font-size:1.35rem;font-weight:800;
+  color:var(--gold);line-height:1;
+  text-shadow:0 0 20px rgba(201,168,76,.25);
+}
+.psb-l{font-size:.6rem;color:var(--mu);letter-spacing:.07em;text-transform:uppercase;margin-top:.28rem;display:block}
+
+/* ── Press carousel cards ─────────────────────── */
+.press-card{cursor:default}
+.press-card-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:.5rem;margin-bottom:.3rem;
+}
+.press-outlet{
+  font-family:var(--ff);font-size:.72rem;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gold);
+}
+.press-category-badge{
+  font-size:.57rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;padding:.14rem .52rem;
+  border-radius:3px;
+  background:rgba(201,168,76,.08);
+  color:var(--gold-d);
+  border:1px solid rgba(201,168,76,.18);
+  white-space:nowrap;
+}
+.press-card-date{font-size:.65rem;color:var(--mu2);margin-bottom:.7rem}
+.press-card-headline{
+  font-family:var(--ff);font-size:.9rem;font-weight:700;
+  color:var(--w);line-height:1.35;margin-bottom:.65rem;
+}
+.press-card-snippet{
+  font-size:.78rem;color:var(--mu);line-height:1.72;
+}
+.press-card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:.6rem;
+}
+.pcf-author{font-size:.65rem;color:var(--mu2);font-style:italic}
+.pcf-read{
+  font-family:var(--ff);font-size:.66rem;font-weight:700;
+  color:var(--gold-d);letter-spacing:.05em;
+  transition:color var(--tr);
+}
+.pcf-read:hover{color:var(--gold-l)}
+
+/* ── Media logo strip ─────────────────────────── */
+.press-logos-strip{
+  display:flex;align-items:center;gap:1.2rem;
+  margin-top:2.8rem;padding:1.3rem 1.8rem;
+  background:rgba(201,168,76,.025);
+  border:1px solid rgba(201,168,76,.1);
+  border-radius:10px;flex-wrap:wrap;
+}
+.pls-label{
+  font-family:var(--ff);font-size:.58rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-d);flex-shrink:0;
+  padding-right:1rem;border-right:1px solid var(--gold-b);
+}
+.pls-logos{
+  display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+}
+.pls-item{
+  font-family:var(--ff);font-size:.72rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);
+  transition:color var(--tr);cursor:default;
+}
+.pls-item:hover{color:var(--gold-d)}
+.pls-sep{color:rgba(201,168,76,.2);font-size:.7rem}
+
+/* ── Responsive for press section ─────────────── */
+@media(max-width:900px){
+  .press-feature-inner{grid-template-columns:1fr}
+  .press-stat-block{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+  .psb-item{min-width:120px}
+}
+@media(max-width:600px){
+  .press-feature{padding:1.6rem 1.3rem}
+  .press-feature-title{font-size:1rem}
+  .press-logos-strip{flex-direction:column;align-items:flex-start;gap:.8rem}
+  .pls-label{border-right:none;border-bottom:1px solid var(--gold-b);padding-bottom:.5rem;padding-right:0}
+}
+</style>
+
+</head>
+<body>
+<!-- ══ APEX SIGNAL STRIP ════════════════════════════ -->
+<div class="apx-strip" id="apxStrip">
+  <div class="apx-strip-bg"></div>
+  <div class="apx-strip-line"></div>
+
+  <div class="apx-live">
+    <span class="apx-live-dot"></span>
+    <span class="apx-live-label">Live</span>
+  </div>
+  <div class="apx-scroll" id="apxScroll">
+    <div class="apx-track" id="apxTrack">
+      <!-- items injected by JS -->
+    </div>
+  </div>
+  <div class="apx-fade-l"></div>
+  <div class="apx-fade-r"></div>
+</div>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════ -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Apex<span>Core</span><sup>™</sup></a>
+
+  <ul class="nav-list">
+    <li class="nav-item">
+      <span class="nav-link">Company
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+      <div class="drop">
+        <div class="drop-head">About</div>
+        <a href="about.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Our Story &amp; Mission</a>
+        <a href="team.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Leadership Team</a>
+        <a href="careers.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Careers <span class="d-new">Hiring</span></a>
+        <a href="insights.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Insights &amp; Research</a>
+        <a href="contact.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12"/></svg>Contact Us</a>
+        <a href="dashboard.html" class="d-item" style="color:var(--gold);font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Investor Dashboard <span class="d-new">Live</span></a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <span class="nav-link">Strategies
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+      <div class="drop mega">
+        <div class="drop-col">
+          <div class="drop-head">AI &amp; Quant</div>
+          <a href="services.html#algo" class="m-item"><div class="m-ico">🤖</div><div><div class="m-title">Algorithmic Trading</div><div class="m-desc">HFT &amp; systematic equity strategies · Sharpe 1.94</div></div></a>
+          <a href="services.html#quant" class="m-item"><div class="m-ico">📊</div><div><div class="m-title">Quant Multi-Asset</div><div class="m-desc">Factor models across 40+ asset classes globally</div></div></a>
+          <a href="services.html#macro" class="m-item"><div class="m-ico">🌐</div><div><div class="m-title">Global Macro AI</div><div class="m-desc">G10 FX · US &amp; EU rates · NLP central bank analysis</div></div></a>
+        </div>
+        <div class="drop-col">
+          <div class="drop-head">Investor Solutions</div>
+          <a href="services.html#inst" class="m-item"><div class="m-ico">🏦</div><div><div class="m-title">Institutional Mandates</div><div class="m-desc">Pensions · Sovereign funds · $250M+</div></div></a>
+          <a href="services.html#pw" class="m-item"><div class="m-ico">💼</div><div><div class="m-title">Private Wealth</div><div class="m-desc">HNWI &amp; family office bespoke AI portfolios</div></div></a>
+          <a href="services.html#risk" class="m-item"><div class="m-ico">🔒</div><div><div class="m-title">Risk Intelligence API</div><div class="m-desc">Real-time VaR · CVaR · Stress testing</div></div></a>
+        </div>
+      </div>
+    </li>
+    <li class="nav-item">
+      <span class="nav-link">Funds
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+      <div class="drop" style="min-width:205px">
+        <div class="drop-head">Vehicles</div>
+        <a href="portfolio.html#alpha" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>Alpha Fund LP (US) · +34.8%</a>
+        <a href="portfolio.html#ucits" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>UCITS Fund (EU) · +28.4%</a>
+        <a href="portfolio.html#macro" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>Quant Macro · +22.3%</a>
+        <a href="portfolio.html#retail" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>RetailEdge · +18.5%</a>
+        <a href="dashboard.html" class="d-item" style="color:var(--gold);font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Investor Dashboard →</a>
+        <div style="height:.4rem"></div>
+        <a href="portfolio.html" class="d-item" style="color:var(--gold);font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Full Performance Report →</a>
+      </div>
+    </li>
+    <li class="nav-item"><a href="about.html#markets" class="nav-link">Markets</a></li>
+    <li class="nav-item">
+      <span class="nav-link">Insights
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+      <div class="drop" style="min-width:178px">
+        <div class="drop-head">Knowledge</div>
+        <a href="insights.html#research" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Market Research</a>
+        <a href="insights.html#ai" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>AI &amp; Quant Blog</a>
+        <a href="insights.html#white" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>White Papers</a>
+        <a href="faq.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg>FAQ</a>
+      </div>
+    </li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="nav-glob">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10z"/></svg>
+      USD
+    </div>
+    <a href="contact.html" class="nav-cta">Get Started</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ══ MOB OVERLAY ══════════════════════════════════════ -->
+<div class="mob-overlay" id="mobOverlay"></div>
+
+<!-- ══ MOBILE NAV — Elite Half-Screen ══════════════════ -->
+<div class="mob-nav" id="mobNav">
+  <!-- sticky header -->
+  <div class="mob-header">
+    <span class="mob-logo">Apex<span>Core</span>™</span>
+    <button class="mob-close" id="mobClose" aria-label="Close menu">
+      <span class="mob-close-bar mob-close-bar-a"></span>
+      <span class="mob-close-bar mob-close-bar-b"></span>
+    </button>
+  </div>
+
+  <!-- navigation links -->
+  <div class="mob-body" id="mobBody">
+    <div class="mob-section-label"><span class="sec-ico">🏠</span>Main</div>
+
+    <a href="index.html" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        Home
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <a href="about.html" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        About Us
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <a href="team.html" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        Leadership Team
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <a href="dashboard.html" class="mob-link mob-link-gold" style="color:var(--gold);border-color:rgba(201,168,76,.18);background:rgba(201,168,76,.04)">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        Investor Dashboard <span class="mob-badge-new">Live</span>
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <div class="mob-section-label"><span class="sec-ico" style="animation-delay:.4s">⚡</span>Strategies</div>
+
+    <a href="services.html" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        All Strategies
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <a href="services.html#algo" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        Algorithmic Trading
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <a href="services.html#macro" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        Global Macro AI
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <div class="mob-section-label"><span class="sec-ico" style="animation-delay:.8s">📈</span>Funds</div>
+
+    <a href="portfolio.html#alpha" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        Alpha Fund LP&nbsp;<span style="color:#00c35f;font-size:.72rem">+34.8%</span>
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <a href="portfolio.html#ucits" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10z"/></svg>
+        </div>
+        UCITS Fund (EU)&nbsp;<span style="color:#00c35f;font-size:.72rem">+28.4%</span>
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <a href="portfolio.html#macro" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        Quant Macro&nbsp;<span style="color:#00c35f;font-size:.72rem">+22.3%</span>
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <div class="mob-section-label"><span class="sec-ico" style="animation-delay:1.2s">📚</span>Resources</div>
+
+    <a href="insights.html" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        Insights &amp; Research
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <a href="careers.html" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        Careers <span class="mob-badge-new">Hiring</span>
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+
+    <a href="faq.html" class="mob-link">
+      <div class="mob-link-label">
+        <div class="mob-link-ico">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        FAQ
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+  </div>
+
+  <!-- CTA group pinned at bottom -->
+  <div class="mob-cta-group">
+    <a href="contact.html" class="mob-cta-main">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      Get Started — Schedule a Briefing
+    </a>
+    <a href="dashboard.html" class="mob-cta-secondary">View Investor Dashboard</a>
+    <div class="mob-reg-row">
+      <div class="mob-reg-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>SEC Registered</div>
+      <div class="mob-reg-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>FCA Authorised</div>
+      <div class="mob-reg-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>AIFMD Compliant</div>
+    </div>
+  </div>
+</div>
+
+
+<section class="page-hero"><div class="page-hero-grid"></div><div class="container"><div class="page-hero-inner"><div class="page-crumb"><a href="index.html">Home</a><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg><span>About</span></div><div class="page-badge">🏛️ Our Story</div><h1 class="hero-tagline-stack"><span class="hts-white">Built by Quants.</span><br><span class="hts-gold">Validated by Markets.</span></h1><p>ApexCore Capital was founded in 2018 by MIT quantitative researchers, Goldman Sachs algorithmic traders, and Silicon Valley AI engineers united by one conviction: machine intelligence would reshape asset management.</p></div></div></section>
+<section class="page-section">
+  <div class="container">
+    <div class="two-col" style="align-items:center">
+      <div data-reveal>
+        <span class="label">Our Mission</span>
+        <h2>Democratising Institutional Intelligence</h2>
+        <p style="color:var(--mu);font-size:.93rem;line-height:1.78;margin-bottom:1rem">For decades the most sophisticated quantitative strategies were accessible only to sovereign wealth funds and multi-billion endowments. ApexCore deploys the same transformer-based AI, co-located execution, and rigorous risk management that power tier-one hedge funds across every investor category.</p>
+        <p style="color:var(--mu);font-size:.93rem;line-height:1.78;margin-bottom:1.4rem">We are SEC-registered in the United States, FCA-authorised in the United Kingdom, and operate under AIFMD across the EU. Every return figure is independently audited by Deloitte LLP.</p>
+        <div class="inner-stats">
+          <div class="inner-stat" data-reveal><span class="is-val">2018</span><span class="is-lbl">Founded</span></div>
+          <div class="inner-stat" data-reveal><span class="is-val">$14.2B</span><span class="is-lbl">AUM</span></div>
+          <div class="inner-stat" data-reveal><span class="is-val">4</span><span class="is-lbl">Global Offices</span></div>
+        </div>
+      </div>
+      <div data-reveal style="transition-delay:.12s">
+        <div class="card" style="padding:2rem">
+          <span class="label">Core Values</span>
+          <div style="display:flex;flex-direction:column;gap:.8rem;margin-top:.5rem">
+            <div class="feature-item"><div class="feature-ico">🔬</div><div><div class="feature-title">Scientific Rigour</div><div class="feature-desc">Every strategy built on peer-reviewed quant research, backtested across 15 years of US and European data.</div></div></div>
+            <div class="feature-item"><div class="feature-ico">🔍</div><div><div class="feature-title">Total Transparency</div><div class="feature-desc">Daily NAV reporting, full position disclosure, real-time risk dashboards, and annual Deloitte audit.</div></div></div>
+            <div class="feature-item"><div class="feature-ico">🛡️</div><div><div class="feature-title">Capital Preservation First</div><div class="feature-desc">Real-time CVaR framework. Max drawdown 8.2% in 2022 vs market's 24.5%. Your capital is protected before returns are chased.</div></div></div>
+            <div class="feature-item"><div class="feature-ico">🌍</div><div><div class="feature-title">Global Access, Local Compliance</div><div class="feature-desc">US LP, EU UCITS, Cayman SPC, and retail structures. Every investor category in their correct regulatory framework.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section-alt" id="history">
+  <div class="container">
+    <div class="sec-head" data-reveal><span class="label">Our Journey</span><h2 class="six-years-heading"><span class="sy-white">Six Years of</span> <span class="sy-gold">Continuous Innovation</span></h2><p>From a 4-person research team to a global quantitative manager with $14.2B AUM across four continents.</p></div>
+    <div class="two-col" style="gap:3.5rem">
+      <div class="timeline" data-reveal>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2018</div><div class="tl-title">Founded in New York</div><div class="tl-text">ApexCore Capital LLC incorporated in Delaware. Founding team of 6 from MIT CSAIL, Goldman Sachs, and Google DeepMind. Seed capital: $28M.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2019</div><div class="tl-title">First Transformer Model Deployed</div><div class="tl-text">Engine v1.0 live on NYSE and NASDAQ via Mahwah co-location. First 12-month live return: +22.1% net. Beta-adjusted alpha: +8.4%.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2020</div><div class="tl-title">COVID Crisis Navigation</div><div class="tl-text">Max drawdown in March 2020: 6.2% vs S&P 500's 34%. Full recovery in 18 trading days. AUM crosses $1B. SEC registration completed.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2021</div><div class="tl-title">European Expansion</div><div class="tl-text">London office opened. FCA authorisation granted. UCITS launched in Ireland. Euronext and Xetra co-location established. First European mandate: Nordea Pension, Copenhagen.</div></div>
+      </div>
+      <div class="timeline" data-reveal style="transition-delay:.1s">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2022</div><div class="tl-title">Rate Shock Resilience</div><div class="tl-text">Alpha Fund: +4.1% net. S&P 500: -18.1%. AUM grows to $6.4B as institutional allocations surge. Engine v5.0 with ECB/BoE NLP integration.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2023</div><div class="tl-title">AUM Crosses $10B</div><div class="tl-text">Frankfurt office opens. AIFMD passporting across all 27 EU states. Dallas Teachers Retirement commits $320M. Engine v6.0 with satellite feeds. Deloitte audit partnership formalised.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2024</div><div class="tl-title">$14.2B AUM and Record Alpha</div><div class="tl-text">Engine v7.2 deployed at 94.6% signal accuracy. RetailEdge launched. Singapore office for Asia-Pacific expansion. 18,500+ active investors across 42 countries.</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2025</div><div class="tl-title">The Next Chapter</div><div class="tl-text">Engine v8.0 in development: multimodal data, enhanced ESG factor modelling, retail AI personalisation. Target: $25B AUM by 2027.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section" id="markets">
+  <div class="container">
+    <div class="sec-head" data-reveal><span class="label">Global Infrastructure</span><h2>Where We Trade</h2><p>Co-located servers at major exchange data centres provide sub-2ms execution across all primary markets.</p></div>
+    <div class="four-col">
+      <div class="card" data-reveal style="text-align:center;padding:1.7rem 1rem"><div style="font-size:1.9rem;margin-bottom:.7rem">🇺🇸</div><div style="font-family:var(--ff);font-weight:700;margin-bottom:.28rem">United States</div><div style="font-size:.7rem;color:var(--mu);margin-bottom:.55rem">NYSE · NASDAQ · CME<br>CBOE · BATS · IEX</div><div style="font-size:.66rem;color:var(--gold)">Co-located: Mahwah, NJ</div><div style="margin-top:.65rem"><span class="badge bg">Primary Market</span></div></div>
+      <div class="card" data-reveal style="text-align:center;padding:1.7rem 1rem;transition-delay:.07s"><div style="font-size:1.9rem;margin-bottom:.7rem">🇬🇧</div><div style="font-family:var(--ff);font-weight:700;margin-bottom:.28rem">United Kingdom</div><div style="font-size:.7rem;color:var(--mu);margin-bottom:.55rem">LSE · ICE · LME<br>Bats Europe · Chi-X</div><div style="font-size:.66rem;color:var(--gold)">Co-located: Slough, UK</div><div style="margin-top:.65rem"><span class="badge bg">Active</span></div></div>
+      <div class="card" data-reveal style="text-align:center;padding:1.7rem 1rem;transition-delay:.14s"><div style="font-size:1.9rem;margin-bottom:.7rem">🇪🇺</div><div style="font-family:var(--ff);font-weight:700;margin-bottom:.28rem">Continental Europe</div><div style="font-size:.7rem;color:var(--mu);margin-bottom:.55rem">Euronext · Xetra<br>SIX · Borsa Italiana</div><div style="font-size:.66rem;color:var(--gold)">Co-located: Frankfurt</div><div style="margin-top:.65rem"><span class="badge bg">Active</span></div></div>
+      <div class="card" data-reveal style="text-align:center;padding:1.7rem 1rem;transition-delay:.21s"><div style="font-size:1.9rem;margin-bottom:.7rem">🌏</div><div style="font-family:var(--ff);font-weight:700;margin-bottom:.28rem">Asia-Pacific</div><div style="font-size:.7rem;color:var(--mu);margin-bottom:.55rem">TSE · HKEx · ASX<br>SGX · BSE</div><div style="font-size:.66rem;color:var(--gold)">Singapore HQ</div><div style="margin-top:.65rem"><span class="badge bs">Expanding</span></div></div>
+    </div>
+  </div>
+</section>
+<!-- ══ LEADERSHIP SECTION ══════════════════════════════════ -->
+<section class="page-section leadership-section" id="leadership">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="label">The Minds Behind the Engine</span>
+      <h2>Leadership &amp; Founding Team</h2>
+      <p>Six of the world's top quantitative researchers, traders, and AI engineers — united by one conviction that machine intelligence would redefine asset management.</p>
+    </div>
+    <div class="leader-grid">
+
+      <div class="card leader-card" data-reveal>
+        <div class="leader-avatar-wrap"><div class="leader-avatar">DK</div><div class="leader-ring"></div></div>
+        <div class="leader-name">Dr. David Kim</div>
+        <div class="leader-title">CEO &amp; Co-Founder</div>
+        <div class="leader-prev">Former: Goldman Sachs Quant Research · MIT CSAIL PhD</div>
+        <div class="leader-tags"><span class="ltag">NLP</span><span class="ltag">HFT</span><span class="ltag">Risk</span></div>
+        <div class="leader-stat" data-counter data-target="34.8" data-suffix="%" data-prefix="+">+34.8%</div>
+        <div class="leader-stat-l">2024 Alpha Fund Return</div>
+        <div class="leader-hover-panel">
+          <div class="lhp-edu">MIT CSAIL PhD · Stanford MBA</div>
+          <div class="lhp-quote">We built the firm on the belief that systematic strategies with proper risk controls will always outperform human discretion over long horizons.</div>
+          <div class="lhp-links">
+            <a href="#" class="lhp-link">in</a>
+            <a href="#" class="lhp-link">𝕏</a>
+            <a href="#" class="lhp-link">★</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card leader-card" data-reveal style="transition-delay:.08s">
+        <div class="leader-avatar-wrap"><div class="leader-avatar" style="background:linear-gradient(135deg,#1a1810,#7a6028,#c9a84c)">SR</div><div class="leader-ring" style="animation-duration:16s;animation-direction:reverse"></div></div>
+        <div class="leader-name">Sarah Reeves</div>
+        <div class="leader-title">CTO &amp; Co-Founder</div>
+        <div class="leader-prev">Former: Google DeepMind · Two Sigma · Caltech MS Physics</div>
+        <div class="leader-tags"><span class="ltag">AI/ML</span><span class="ltag">Systems</span><span class="ltag">Infra</span></div>
+        <div class="leader-stat">Engine v7.2</div>
+        <div class="leader-stat-l">94.6% Signal Accuracy</div>
+        <div class="leader-hover-panel">
+          <div class="lhp-edu">Caltech MS Physics · Berkeley CS PhD</div>
+          <div class="lhp-quote">The latency advantage we built at Mahwah and Slough is what converts theoretical alpha into realised alpha at scale.</div>
+          <div class="lhp-links"><a href="#" class="lhp-link">in</a><a href="#" class="lhp-link">𝕏</a><a href="#" class="lhp-link">★</a></div>
+        </div>
+      </div>
+
+      <div class="card leader-card" data-reveal style="transition-delay:.16s">
+        <div class="leader-avatar-wrap"><div class="leader-avatar" style="background:linear-gradient(135deg,#0f0e09,#6a5520,#b8922c)">MV</div><div class="leader-ring" style="animation-duration:20s"></div></div>
+        <div class="leader-name">Dr. Marcus Voigt</div>
+        <div class="leader-title">CIO &amp; Co-Founder</div>
+        <div class="leader-prev">Former: Bridgewater Macro · Deutsche Bank · Frankfurt Univ.</div>
+        <div class="leader-tags"><span class="ltag">Macro</span><span class="ltag">FX</span><span class="ltag">Rates</span></div>
+        <div class="leader-stat">€4.8B</div>
+        <div class="leader-stat-l">European AUM</div>
+        <div class="leader-hover-panel">
+          <div class="lhp-edu">Frankfurt Univ. PhD Economics · CFA Charterholder</div>
+          <div class="lhp-quote">Our ECB/BoE NLP integration in 2022 let us position ahead of every major rate move while peers were still reading press releases.</div>
+          <div class="lhp-links"><a href="#" class="lhp-link">in</a><a href="#" class="lhp-link">𝕏</a><a href="#" class="lhp-link">★</a></div>
+        </div>
+      </div>
+
+      <div class="card leader-card" data-reveal style="transition-delay:.24s">
+        <div class="leader-avatar-wrap"><div class="leader-avatar" style="background:linear-gradient(135deg,#15130a,#8a6f28,#c9a84c)">AL</div><div class="leader-ring" style="animation-duration:9s;animation-direction:reverse"></div></div>
+        <div class="leader-name">Aisha Larsson</div>
+        <div class="leader-title">Head of Risk Engineering</div>
+        <div class="leader-prev">Former: BlackRock Risk Analytics · Oxford MFE · CFA</div>
+        <div class="leader-tags"><span class="ltag">CVaR</span><span class="ltag">Stress</span><span class="ltag">Audit</span></div>
+        <div class="leader-stat">8.2%</div>
+        <div class="leader-stat-l">Max Drawdown 2022</div>
+        <div class="leader-hover-panel">
+          <div class="lhp-edu">Oxford MFE · London School of Economics BSc</div>
+          <div class="lhp-quote">Capital preservation isn't a constraint we work around — it's the very foundation every strategy is built upon before we consider returns.</div>
+          <div class="lhp-links"><a href="#" class="lhp-link">in</a><a href="#" class="lhp-link">𝕏</a><a href="#" class="lhp-link">★</a></div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2rem" data-reveal>
+      <a href="team.html" class="btn btn-o">View Full Leadership Team →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ESG & TRANSPARENCY STRIP ══════════════════════════ -->
+<div class="esg-strip">
+  <div class="container">
+    <div class="esg-inner">
+      <div class="esg-item" data-reveal>
+        <span class="esg-icon">🛡️</span>
+        <span class="esg-val">AAA</span>
+        <span class="esg-lbl">ESG Rating</span>
+        <span class="esg-sub">MSCI Rated</span>
+      </div>
+      <div class="esg-item" data-reveal style="transition-delay:.06s">
+        <span class="esg-icon">♻️</span>
+        <span class="esg-val">Net Zero</span>
+        <span class="esg-lbl">Carbon Commitment</span>
+        <span class="esg-sub">By 2030</span>
+      </div>
+      <div class="esg-item" data-reveal style="transition-delay:.12s">
+        <span class="esg-icon">🔍</span>
+        <span class="esg-val">Daily</span>
+        <span class="esg-lbl">NAV Reporting</span>
+        <span class="esg-sub">Full Position Disclosure</span>
+      </div>
+      <div class="esg-item" data-reveal style="transition-delay:.18s">
+        <span class="esg-icon">✅</span>
+        <span class="esg-val">Deloitte</span>
+        <span class="esg-lbl">Annual Audit</span>
+        <span class="esg-sub">Since Inception</span>
+      </div>
+      <div class="esg-item" data-reveal style="transition-delay:.24s">
+        <span class="esg-icon">⚖️</span>
+        <span class="esg-val">42</span>
+        <span class="esg-lbl">Countries</span>
+        <span class="esg-sub">Regulated Compliance</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TECHNOLOGY ENGINE ════════════════════════════════════ -->
+<section class="page-section engine-section" id="technology">
+  <div class="container">
+    <div class="engine-grid">
+      <div class="engine-viz" data-reveal>
+        <div class="engine-orb-wrap">
+          <div class="engine-orbit eo-1"></div>
+          <div class="engine-orbit eo-2"></div>
+          <div class="engine-orbit eo-3"></div>
+          <div class="engine-orb-core">
+            <span class="eoc-model">Engine v7.2</span>
+            <span class="eoc-val">94.6%</span>
+            <span class="eoc-sub">Signal Accuracy</span>
+          </div>
+          <div class="rnode-wrap"><div class="engine-satellite es-1"><span style="font-size:1rem">🤖</span><span class="es-label">NLP</span></div></div>
+          <div class="rnode-wrap"><div class="engine-satellite es-2"><span style="font-size:1rem">📡</span><span class="es-label">Sat</span></div></div>
+          <div class="rnode-wrap"><div class="engine-satellite es-3"><span style="font-size:1rem">📊</span><span class="es-label">Alpha</span></div></div>
+          <div class="rnode-wrap"><div class="engine-satellite es-4"><span style="font-size:1rem">⚡</span><span class="es-label">HFT</span></div></div>
+        </div>
+        <div class="efc efc-1"><div class="efc-v">&lt;2ms</div><div class="efc-l">Execution Latency</div></div>
+        <div class="efc efc-2"><div class="efc-v">840TB</div><div class="efc-l">Daily Data Ingested</div></div>
+        <div class="efc efc-3"><div class="efc-v">1.94</div><div class="efc-l">Sharpe Ratio</div></div>
+      </div>
+
+      <div class="engine-metrics" data-reveal style="transition-delay:.1s">
+        <div class="em-header">
+          <span class="label">AI Infrastructure</span>
+          <h2>The ApexCore Engine</h2>
+          <p>Seven generations of transformer-based AI, now ingesting over 840 terabytes of market data daily across equities, fixed income, FX, and alternative datasets including satellite imagery and corporate earnings call transcripts.</p>
+        </div>
+        <div class="em-bar-group" id="emBars">
+          <div class="em-bar-item">
+            <span class="em-bar-label">Signal Accuracy</span>
+            <div class="em-bar-track"><div class="em-bar-fill" data-width="94.6"></div></div>
+            <span class="em-bar-val">94.6%</span>
+          </div>
+          <div class="em-bar-item">
+            <span class="em-bar-label">Sharpe Ratio</span>
+            <div class="em-bar-track"><div class="em-bar-fill" data-width="97"></div></div>
+            <span class="em-bar-val">1.94</span>
+          </div>
+          <div class="em-bar-item">
+            <span class="em-bar-label">Win Rate (2024)</span>
+            <div class="em-bar-track"><div class="em-bar-fill" data-width="68.3"></div></div>
+            <span class="em-bar-val">68.3%</span>
+          </div>
+          <div class="em-bar-item">
+            <span class="em-bar-label">Max Drawdown</span>
+            <div class="em-bar-track"><div class="em-bar-fill" style="background:linear-gradient(90deg,#9e7e30,#c9a84c)" data-width="8.2"></div></div>
+            <span class="em-bar-val">8.2%</span>
+          </div>
+          <div class="em-bar-item">
+            <span class="em-bar-label">Beta vs S&amp;P 500</span>
+            <div class="em-bar-track"><div class="em-bar-fill" style="background:linear-gradient(90deg,#3a6060,#00c35f)" data-width="22"></div></div>
+            <span class="em-bar-val">0.22</span>
+          </div>
+          <div class="em-bar-item">
+            <span class="em-bar-label">Data Sources</span>
+            <div class="em-bar-track"><div class="em-bar-fill" data-width="100"></div></div>
+            <span class="em-bar-val">200+</span>
+          </div>
+        </div>
+        <div class="em-pills">
+          <span class="em-pill">Transformer NLP</span>
+          <span class="em-pill">Satellite Imagery AI</span>
+          <span class="em-pill">Options Flow Analysis</span>
+          <span class="em-pill">Central Bank NLP</span>
+          <span class="em-pill">Earnings Call AI</span>
+          <span class="em-pill">Order Book ML</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AWARDS & RECOGNITION ═════════════════════════════════ -->
+<section class="page-section awards-section" id="awards">
+  <div class="container">
+    <div class="awards-glow"></div>
+    <div class="sec-head" data-reveal>
+      <span class="label">Industry Recognition</span>
+      <h2>Awards &amp; Accolades</h2>
+      <p>Independently recognised by leading financial publications and industry bodies for quantitative innovation and risk-adjusted performance.</p>
+    </div>
+    <div class="awards-grid">
+      <div class="card award-card" data-reveal>
+        <div class="award-shimmer"></div>
+        <span class="award-year">HFM Global Awards — 2024</span>
+        <span class="award-icon">🏆</span>
+        <div class="award-name">Best Quant Equity Fund of the Year</div>
+        <div class="award-org">HFM Global / Institutional Investor</div>
+      </div>
+      <div class="card award-card" data-reveal style="transition-delay:.08s">
+        <div class="award-shimmer"></div>
+        <span class="award-year">Hedge Fund Intelligence — 2024</span>
+        <span class="award-icon">🥇</span>
+        <div class="award-name">Top-Ranked Systematic Macro Strategy</div>
+        <div class="award-org">Bloomberg Hedge Fund Intelligence</div>
+      </div>
+      <div class="card award-card" data-reveal style="transition-delay:.16s">
+        <div class="award-shimmer"></div>
+        <span class="award-year">Risk Awards — 2023</span>
+        <span class="award-icon">🛡️</span>
+        <div class="award-name">Best Risk Management Innovation</div>
+        <div class="award-org">Risk Magazine (Infopro Digital)</div>
+      </div>
+      <div class="card award-card" data-reveal style="transition-delay:.08s">
+        <div class="award-shimmer"></div>
+        <span class="award-year">Preqin — 2023</span>
+        <span class="award-icon">⭐</span>
+        <div class="award-name">Top 10 Emerging Hedge Fund Manager</div>
+        <div class="award-org">Preqin Global Alternatives Report</div>
+      </div>
+      <div class="card award-card" data-reveal style="transition-delay:.16s">
+        <div class="award-shimmer"></div>
+        <span class="award-year">BarclayHedge — 2022</span>
+        <span class="award-icon">📈</span>
+        <div class="award-name">Best Risk-Adjusted Returns (3-Year)</div>
+        <div class="award-org">BarclayHedge Systematic Strategies</div>
+      </div>
+      <div class="card award-card" data-reveal style="transition-delay:.24s">
+        <div class="award-shimmer"></div>
+        <span class="award-year">FCA Innovation Programme — 2021</span>
+        <span class="award-icon">🔬</span>
+        <div class="award-name">AI in Financial Services Pioneer</div>
+        <div class="award-org">UK Financial Conduct Authority</div>
+      </div>
+    </div>
+    <div class="awards-logos" data-reveal style="margin-top:2rem">
+      <span class="award-logo-item">Bloomberg</span>
+      <span class="award-logo-item">Financial Times</span>
+      <span class="award-logo-item">The Economist</span>
+      <span class="award-logo-item">WSJ Pro</span>
+      <span class="award-logo-item">Institutional Investor</span>
+      <span class="award-logo-item">Risk Magazine</span>
+      <span class="award-logo-item">Preqin</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PERFORMANCE HEATMAP ══════════════════════════════════ -->
+<section class="page-section-alt heatmap-section" id="performance">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="label">Monthly Performance Record</span>
+      <h2>Net Returns by Month — Alpha Fund LP</h2>
+      <p>Audited net-of-fees monthly returns since inception. All figures verified by Deloitte LLP and reported to SEC Form ADV.</p>
+    </div>
+    <div data-reveal>
+      <div class="heatmap-wrap">
+        <table class="heatmap-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th>
+              <th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+              <th style="color:var(--gold)">YTD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2019</td>
+              <td class="hc-pos-md">+3.1%</td><td class="hc-pos-lo">+1.8%</td><td class="hc-pos-md">+2.6%</td><td class="hc-pos-lo">+0.9%</td><td class="hc-neg-lo">-0.4%</td><td class="hc-pos-md">+2.1%</td>
+              <td class="hc-pos-hi">+4.2%</td><td class="hc-neg-lo">-0.7%</td><td class="hc-pos-lo">+1.3%</td><td class="hc-pos-md">+3.4%</td><td class="hc-pos-md">+2.0%</td><td class="hc-pos-lo">+1.2%</td>
+              <td class="hc-pos-hi" style="font-weight:800">+22.1%</td>
+            </tr>
+            <tr>
+              <td>2020</td>
+              <td class="hc-pos-lo">+1.4%</td><td class="hc-neg-lo">-0.6%</td><td class="hc-neg-md">-6.2%</td><td class="hc-pos-hi">+5.8%</td><td class="hc-pos-md">+3.7%</td><td class="hc-pos-md">+2.8%</td>
+              <td class="hc-pos-md">+2.2%</td><td class="hc-pos-lo">+1.6%</td><td class="hc-neg-lo">-0.3%</td><td class="hc-pos-md">+3.1%</td><td class="hc-pos-hi">+4.9%</td><td class="hc-pos-md">+3.5%</td>
+              <td class="hc-pos-hi" style="font-weight:800">+24.7%</td>
+            </tr>
+            <tr>
+              <td>2021</td>
+              <td class="hc-pos-md">+2.8%</td><td class="hc-pos-lo">+1.2%</td><td class="hc-pos-md">+3.4%</td><td class="hc-pos-hi">+4.1%</td><td class="hc-pos-lo">+0.8%</td><td class="hc-pos-md">+2.5%</td>
+              <td class="hc-pos-lo">+1.9%</td><td class="hc-neg-lo">-0.2%</td><td class="hc-pos-md">+2.7%</td><td class="hc-pos-md">+3.0%</td><td class="hc-pos-lo">+1.4%</td><td class="hc-pos-md">+2.1%</td>
+              <td class="hc-pos-hi" style="font-weight:800">+29.3%</td>
+            </tr>
+            <tr>
+              <td>2022</td>
+              <td class="hc-pos-lo">+0.7%</td><td class="hc-neg-lo">-0.3%</td><td class="hc-pos-lo">+1.1%</td><td class="hc-neg-lo">-0.8%</td><td class="hc-neg-md">-2.1%</td><td class="hc-pos-lo">+0.5%</td>
+              <td class="hc-pos-lo">+0.9%</td><td class="hc-neg-lo">-0.4%</td><td class="hc-pos-lo">+1.6%</td><td class="hc-pos-md">+2.3%</td><td class="hc-pos-lo">+0.8%</td><td class="hc-pos-lo">+1.2%</td>
+              <td class="hc-pos-lo" style="font-weight:800">+4.1%</td>
+            </tr>
+            <tr>
+              <td>2023</td>
+              <td class="hc-pos-md">+3.6%</td><td class="hc-pos-lo">+1.8%</td><td class="hc-pos-md">+2.4%</td><td class="hc-pos-md">+3.1%</td><td class="hc-pos-lo">+1.5%</td><td class="hc-pos-md">+2.9%</td>
+              <td class="hc-pos-hi">+4.7%</td><td class="hc-pos-lo">+1.2%</td><td class="hc-neg-lo">-0.6%</td><td class="hc-pos-md">+3.3%</td><td class="hc-pos-md">+2.6%</td><td class="hc-pos-md">+2.1%</td>
+              <td class="hc-pos-hi" style="font-weight:800">+31.6%</td>
+            </tr>
+            <tr>
+              <td>2024</td>
+              <td class="hc-pos-md">+3.9%</td><td class="hc-pos-md">+2.4%</td><td class="hc-pos-hi">+4.6%</td><td class="hc-pos-md">+2.8%</td><td class="hc-pos-lo">+1.7%</td><td class="hc-pos-md">+3.2%</td>
+              <td class="hc-pos-hi">+5.1%</td><td class="hc-pos-lo">+1.4%</td><td class="hc-pos-md">+2.6%</td><td class="hc-pos-md">+3.4%</td><td class="hc-pos-lo">+1.9%</td><td class="hc-pos-md">+2.3%</td>
+              <td class="hc-pos-hi" style="font-weight:800;color:var(--gold)">+34.8%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="heatmap-legend">
+        <span style="font-size:.62rem;color:var(--mu);margin-right:.4rem">Returns:</span>
+        <span class="hl-item"><span class="hl-swatch hc-pos-hi"></span> &gt;4%</span>
+        <span class="hl-item"><span class="hl-swatch hc-pos-md"></span> 1–4%</span>
+        <span class="hl-item"><span class="hl-swatch hc-pos-lo"></span> 0–1%</span>
+        <span class="hl-item"><span class="hl-swatch hc-neg-lo"></span> 0 to -1%</span>
+        <span class="hl-item"><span class="hl-swatch hc-neg-md"></span> &lt;-1%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRESS & MEDIA COVERAGE ════════════════════════════════ -->
+<section class="page-section testi-premium press-section" id="press">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="label">Press &amp; Media</span>
+      <h2>As Featured In</h2>
+      <p>ApexCore's quantitative breakthroughs, regulatory milestones, and fund performance have been covered by the world's foremost financial media.</p>
+    </div>
+
+    <!-- Featured headline story -->
+    <div class="press-feature" data-reveal>
+      <div class="press-feature-tag">Cover Story</div>
+      <div class="press-feature-inner">
+        <div class="press-feature-left">
+          <div class="press-pub-badge">
+            <span class="ppb-name">Financial Times</span>
+            <span class="ppb-date">March 2025</span>
+          </div>
+          <h3 class="press-feature-title">"The Quant Firm Beating Wall Street With 840 Terabytes a Day"</h3>
+          <p class="press-feature-excerpt">An in-depth investigation into how ApexCore Capital's seventh-generation transformer engine — ingesting satellite imagery, earnings call transcripts, and order book data simultaneously — delivered a 34.8% net return in 2024 while major indices averaged single digits.</p>
+          <div class="press-feature-meta">
+            <span class="pfm-author">By James Mackintosh, Markets Correspondent</span>
+            <a href="#" class="pfm-link">Read Full Story →</a>
+          </div>
+        </div>
+        <div class="press-feature-right">
+          <div class="press-stat-block">
+            <div class="psb-item">
+              <span class="psb-v">14.2B</span>
+              <span class="psb-l">AUM Referenced</span>
+            </div>
+            <div class="psb-item">
+              <span class="psb-v">+34.8%</span>
+              <span class="psb-l">2024 Net Return</span>
+            </div>
+            <div class="psb-item">
+              <span class="psb-v">1.94</span>
+              <span class="psb-l">Sharpe Ratio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel of press cards -->
+    <div class="testi-carousel press-carousel" data-reveal style="margin-top:2.5rem">
+      <div class="testi-track" id="testiTrack">
+
+        <div class="testi-slide">
+          <div class="testi-premium-card press-card">
+            <div class="press-card-top">
+              <span class="press-outlet">Bloomberg Markets</span>
+              <span class="press-category-badge">Algorithmic Trading</span>
+            </div>
+            <div class="press-card-date">November 2024</div>
+            <h4 class="press-card-headline">"ApexCore's Satellite AI Model Predicted September Grain Futures Move 11 Days Early"</h4>
+            <p class="press-card-snippet">Bloomberg investigates how alternative data streams — including live crop imagery from 42 satellite constellations — gave ApexCore a statistically significant edge in commodity derivatives markets.</p>
+            <div class="tpc-divider" style="margin-top:1rem"></div>
+            <div class="press-card-footer">
+              <span class="pcf-author">Erik Schatzker · Bloomberg TV</span>
+              <a href="#" class="pcf-read">Read →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="testi-premium-card press-card">
+            <div class="press-card-top">
+              <span class="press-outlet">The Economist</span>
+              <span class="press-category-badge">AI in Finance</span>
+            </div>
+            <div class="press-card-date">September 2024</div>
+            <h4 class="press-card-headline">"The New Quants: Machine Learning Takes Over the Trading Floor"</h4>
+            <p class="press-card-snippet">A feature on next-generation quantitative firms, spotlighting ApexCore's NLP-driven central bank analysis framework as a watershed moment in systematic macro investing.</p>
+            <div class="tpc-divider" style="margin-top:1rem"></div>
+            <div class="press-card-footer">
+              <span class="pcf-author">Finance &amp; Economics Desk</span>
+              <a href="#" class="pcf-read">Read →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="testi-premium-card press-card">
+            <div class="press-card-top">
+              <span class="press-outlet">WSJ Pro</span>
+              <span class="press-category-badge">Institutional</span>
+            </div>
+            <div class="press-card-date">July 2024</div>
+            <h4 class="press-card-headline">"$14 Billion and Growing: The Hedge Fund Rewriting Risk Management Rules"</h4>
+            <p class="press-card-snippet">The Wall Street Journal profiles ApexCore's proprietary VaR and CVaR frameworks, noting their 8.2% maximum drawdown — among the lowest of any fund with comparable returns over a five-year window.</p>
+            <div class="tpc-divider" style="margin-top:1rem"></div>
+            <div class="press-card-footer">
+              <span class="pcf-author">Gregory Zuckerman · WSJ</span>
+              <a href="#" class="pcf-read">Read →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="testi-premium-card press-card">
+            <div class="press-card-top">
+              <span class="press-outlet">Risk Magazine</span>
+              <span class="press-category-badge">Risk Awards 2023</span>
+            </div>
+            <div class="press-card-date">February 2023</div>
+            <h4 class="press-card-headline">"Best Risk Management Innovation: ApexCore's Real-Time Stress Testing Platform"</h4>
+            <p class="press-card-snippet">Risk Magazine's editorial panel recognised ApexCore's live stress-test engine — capable of running 10,000 Monte Carlo scenarios per second — as a category-defining advance in institutional risk infrastructure.</p>
+            <div class="tpc-divider" style="margin-top:1rem"></div>
+            <div class="press-card-footer">
+              <span class="pcf-author">Risk Awards Editorial Panel</span>
+              <a href="#" class="pcf-read">Read →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="testi-premium-card press-card">
+            <div class="press-card-top">
+              <span class="press-outlet">Institutional Investor</span>
+              <span class="press-category-badge">People &amp; Culture</span>
+            </div>
+            <div class="press-card-date">May 2024</div>
+            <h4 class="press-card-headline">"MIT Meets Goldman Sachs: The Research Culture Powering ApexCore's Alpha"</h4>
+            <p class="press-card-snippet">An inside look at ApexCore's "research-first" hiring model — drawing PhD quants from MIT, Caltech, and Oxford — and how that academic rigour translates into systematic alpha with an audited Sharpe ratio of 1.94.</p>
+            <div class="tpc-divider" style="margin-top:1rem"></div>
+            <div class="press-card-footer">
+              <span class="pcf-author">Julie Segal · Institutional Investor</span>
+              <a href="#" class="pcf-read">Read →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-slide">
+          <div class="testi-premium-card press-card">
+            <div class="press-card-top">
+              <span class="press-outlet">Reuters</span>
+              <span class="press-category-badge">Regulatory</span>
+            </div>
+            <div class="press-card-date">January 2024</div>
+            <h4 class="press-card-headline">"ApexCore Receives FCA Full Authorisation, Expanding UK Institutional Mandates"</h4>
+            <p class="press-card-snippet">Reuters reports on ApexCore's landmark FCA authorisation, enabling direct access to UK pension capital and bringing the firm's regulated footprint to 42 countries across the US, EU, and Asia-Pacific regions.</p>
+            <div class="tpc-divider" style="margin-top:1rem"></div>
+            <div class="press-card-footer">
+              <span class="pcf-author">Simon Jessop · Reuters</span>
+              <a href="#" class="pcf-read">Read →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="testi-controls" data-reveal>
+      <div class="testi-dots" id="testiDots">
+        <div class="tdot active" data-i="0"></div>
+        <div class="tdot" data-i="1"></div>
+        <div class="tdot" data-i="2"></div>
+        <div class="tdot" data-i="3"></div>
+      </div>
+      <div class="testi-arrows">
+        <button class="tarrow" id="tPrev">&#8592;</button>
+        <button class="tarrow" id="tNext">&#8594;</button>
+      </div>
+    </div>
+
+    <!-- Media logo strip -->
+    <div class="press-logos-strip" data-reveal>
+      <span class="pls-label">Covered by</span>
+      <div class="pls-logos">
+        <span class="pls-item">Financial Times</span>
+        <span class="pls-sep">·</span>
+        <span class="pls-item">Bloomberg</span>
+        <span class="pls-sep">·</span>
+        <span class="pls-item">The Economist</span>
+        <span class="pls-sep">·</span>
+        <span class="pls-item">WSJ Pro</span>
+        <span class="pls-sep">·</span>
+        <span class="pls-item">Risk Magazine</span>
+        <span class="pls-sep">·</span>
+        <span class="pls-item">Reuters</span>
+        <span class="pls-sep">·</span>
+        <span class="pls-item">Institutional Investor</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section style="text-align:center;padding:5.5rem 0;position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 50% 50%,rgba(201,168,76,.055),transparent 68%);pointer-events:none"></div><div class="container" style="position:relative;z-index:1"><h2 data-reveal style="margin-bottom:1rem">Partner with ApexCore Capital</h2><p data-reveal style="color:var(--mu);max-width:470px;margin:0 auto 2rem;font-size:.93rem">Whether you manage a pension fund, family office, or personal portfolio, ApexCore has a regulated vehicle for your mandate.</p><div style="display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap" data-reveal><a href="contact.html" class="btn btn-p">Schedule a Consultation</a><a href="portfolio.html" class="btn btn-o">View Our Funds</a></div></div></section>
+<!-- ══ FOOTER ═════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+
+      <!-- 4-column grid -->
+      <div class="footer-main">
+        <div class="fb">
+          <a href="index.html" class="fb-logo">Apex<span>Core</span> Capital<sup>™</sup></a>
+          <p class="fb-desc">SEC-registered, FCA-authorised quantitative asset management. Transformer-based AI across US, European and global markets.</p>
+        </div>
+
+        <div class="fcol">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>About ApexCore</a></li>
+            <li><a href="team.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Leadership Team</a></li>
+            <li><a href="careers.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Careers</a></li>
+            <li><a href="dashboard.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Investor Dashboard</a></li>
+            <li><a href="contact.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="fcol">
+          <h5>Funds &amp; Strategies</h5>
+          <ul>
+            <li><a href="portfolio.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Alpha Fund LP (US)</a></li>
+            <li><a href="portfolio.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>ApexCore UCITS (EU)</a></li>
+            <li><a href="portfolio.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Quant Macro Fund</a></li>
+            <li><a href="services.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>All Strategies</a></li>
+            <li><a href="faq.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Investor FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="fcol">
+          <h5>Legal &amp; Compliance</h5>
+          <ul>
+            <li><a href="privacy.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Privacy Policy</a></li>
+            <li><a href="terms.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Terms of Service</a></li>
+            <li><a href="disclaimer.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Investment Disclaimer</a></li>
+            <li><a href="disclaimer.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Risk Disclosures</a></li>
+            <li><a href="disclaimer.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>ADV Form (SEC)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Newsletter — compact horizontal strip -->
+      <div class="footer-nl">
+        <div class="nl-inner">
+          <div class="nl-text">
+            <h4>Intelligence Briefing</h4>
+            <p>Weekly AI-generated macro outlook distributed to 18,500+ institutional subscribers.</p>
+          </div>
+          <div class="nl-form">
+            <input type="email" class="nl-input" placeholder="your@institution.com"/>
+            <button class="nl-btn">Subscribe →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar: fully centered -->
+      <div class="footer-bottom">
+        <p class="fb-copy">© 2025 ApexCore Capital LLC &amp; ApexCore Capital Ltd. <a href="disclaimer.html">Disclaimer</a></p>
+        <div class="fb-badges-inline">
+          <div class="fbadge"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>SEC RIA</div>
+          <div class="fbadge"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>FCA Authorised</div>
+          <div class="fbadge"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>AIFMD Compliant</div>
+          <div class="fbadge"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Audited · Deloitte</div>
+        </div>
+        <div class="fb-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.html">Sitemap</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Regulatory disclaimer -->
+  <div class="footer-disc">
+    <p>ApexCore Capital LLC is registered as an Investment Adviser with the U.S. Securities and Exchange Commission (SEC). ApexCore Capital Ltd is authorised and regulated by the Financial Conduct Authority (FCA), UK (FRN: 987654). EU operations are conducted under AIFMD via passporting. Past performance is not indicative of future results. All investments involve risk including possible loss of principal. This material is for informational purposes only and does not constitute investment advice or an offer to buy or sell any security.</p>
+  </div>
+</footer>
+<!-- ══ JS ═════════════════════════════════════════════════ -->
+<script>
+// navbar
+const nb = document.querySelector('.navbar');
+window.addEventListener('scroll', () => nb.classList.toggle('scrolled', scrollY > 50));
+
+// burger + overlay + close
+const burger = document.getElementById('burger');
+const mob = document.getElementById('mobNav');
+const closeBtn = document.getElementById('mobClose');
+const overlay = document.getElementById('mobOverlay');
+
+function openMob() {
+  mob.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // Scroll nav back to top so user always starts from Main
+  const body = document.getElementById('mobBody');
+  if(body) body.scrollTop = 0;
+  mob.scrollTop = 0;
+  const sp = burger.querySelectorAll('span');
+  sp[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+  sp[1].style.opacity = '0';
+  sp[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+}
+function closeMob() {
+  mob.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  const sp = burger.querySelectorAll('span');
+  sp[0].style.transform = ''; sp[1].style.opacity = '1'; sp[2].style.transform = '';
+  /* Reset link styles for next open */
+  mob.querySelectorAll('.mob-link').forEach(el=>{
+    el.style.transition='';
+    el.style.opacity='';
+    el.style.transform='';
+  });
+}
+function toggleMob() {
+  mob.classList.contains('open') ? closeMob() : openMob();
+}
+burger.addEventListener('click', toggleMob);
+closeBtn.addEventListener('click', closeMob);
+overlay.addEventListener('click', closeMob);
+mob.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMob));
+
+// reveal
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('[data-reveal]').forEach(el => ro.observe(el));
+
+// counters
+function cnt(el) {
+  const target = parseFloat(el.dataset.target), suf = el.dataset.suffix||'', pre = el.dataset.prefix||'';
+  const dur = 1800, s = performance.now();
+  const dec = String(target).includes('.') ? String(target).split('.')[1].length : 0;
+  function u(ts) {
+    const p = Math.min((ts-s)/dur,1), e = 1-Math.pow(1-p,3);
+    el.textContent = pre + (e*target).toFixed(dec) + suf;
+    if (p < 1) requestAnimationFrame(u);
+  }
+  requestAnimationFrame(u);
+}
+const co = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { cnt(e.target); co.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-counter]').forEach(el => co.observe(el));
+
+// chart tabs
+document.querySelectorAll('.ctab').forEach(t => t.addEventListener('click', () => {
+  t.closest('.chart-tabs').querySelectorAll('.ctab').forEach(x => x.classList.remove('on'));
+  t.classList.add('on');
+}));
+
+// particles
+document.addEventListener('DOMContentLoaded', () => {
+  const c = document.getElementById('cv');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let W = c.width = c.offsetWidth, H = c.height = c.offsetHeight;
+  window.addEventListener('resize', () => { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; });
+  const pts = Array.from({length:44}, () => ({
+    x:Math.random()*W, y:Math.random()*H,
+    vx:(Math.random()-.5)*.26, vy:(Math.random()-.5)*.26,
+    r:Math.random()*.9+.28, o:Math.random()*.3+.06
+  }));
+  (function draw() {
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p => {
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0)p.x=W; if(p.x>W)p.x=0; if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(201,168,76,${p.o})`; ctx.fill();
+    });
+    pts.forEach((a,i) => pts.slice(i+1).forEach(b => {
+      const d = Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<90){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(201,168,76,${.046*(1-d/90)})`; ctx.lineWidth=.38; ctx.stroke(); }
+    }));
+    requestAnimationFrame(draw);
+  })();
+});
+
+// ══ TESTIMONIAL CAROUSEL ════════════════════════════════════
+(function(){
+  const track = document.getElementById('testiTrack');
+  const dots = document.querySelectorAll('.tdot');
+  const prev = document.getElementById('tPrev');
+  const next = document.getElementById('tNext');
+  if(!track) return;
+  let cur = 0;
+  const slidesPerView = () => window.innerWidth <= 768 ? 1 : 3;
+  const total = () => Math.ceil(track.children.length / slidesPerView());
+  function go(n){
+    const spv = slidesPerView();
+    cur = ((n % total()) + total()) % total();
+    const slideW = track.children[0].offsetWidth + 17.6; // gap ~1.1rem
+    track.style.transform = `translateX(-${cur * spv * slideW}px)`;
+    dots.forEach((d,i)=>d.classList.toggle('active', i===cur));
+  }
+  if(prev) prev.addEventListener('click',()=>go(cur-1));
+  if(next) next.addEventListener('click',()=>go(cur+1));
+  dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i)));
+  setInterval(()=>go(cur+1), 6000);
+})();
+
+// ══ ENGINE BAR ANIMATION ════════════════════════════════════
+(function(){
+  const bars = document.querySelectorAll('.em-bar-fill');
+  if(!bars.length) return;
+  const bo = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const w = e.target.dataset.width || '70';
+        e.target.style.width = w + '%';
+        bo.unobserve(e.target);
+      }
+    });
+  },{threshold:.3});
+  bars.forEach(b=>bo.observe(b));
+})();
+
+// ══ APEX SIGNAL STRIP ENGINE ════════════════════════════════
+(function(){
+  const FEEDS=[
+    {id:'ACX-α',  p:3847.24, drift:.00042, vol:.0008, apex:true },
+    {id:'QNX-1',  p:1284.60, drift:.00018, vol:.0012, apex:false},
+    {id:'VLT-7',  p: 492.38, drift:-.00006,vol:.0019, apex:false},
+    {id:'MRX-Δ',  p:2103.75, drift:.00031, vol:.0009, apex:false},
+    {id:'SIG-β',  p: 718.92, drift:.00055, vol:.0014, apex:false},
+    {id:'ALT-9',  p:5620.10, drift:-.00011,vol:.0006, apex:false},
+    {id:'KVX-3',  p: 339.47, drift:.00027, vol:.0022, apex:false},
+    {id:'PHI-Ω',  p:8814.55, drift:.00038, vol:.0007, apex:false},
+    {id:'TRX-II', p:1057.83, drift:-.00008,vol:.0016, apex:false},
+    {id:'NVX-4',  p: 247.19, drift:.00044, vol:.0021, apex:false},
+    {id:'ZPH-Γ',  p:4231.60, drift:.00009, vol:.0011, apex:false},
+    {id:'ACX-Σ',  p:2958.37, drift:.00035, vol:.0010, apex:true },
+  ];
+  const state=FEEDS.map(f=>({...f,cur:f.p,prev:f.p,mom:0}));
+
+  function gauss(){
+    let u=0,v=0;
+    while(!u)u=Math.random();
+    while(!v)v=Math.random();
+    return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+  }
+  function tick(s){
+    const dt=1/3600, Z=gauss();
+    s.mom=s.mom*.85+Z*.15;
+    const ret=(s.drift-s.vol*s.vol/2)*dt+s.vol*Math.sqrt(dt)*(Z*.75+s.mom*.25);
+    s.prev=s.cur; s.cur=Math.max(s.cur*Math.exp(ret),.01);
+  }
+  function fmt(v){
+    if(v>=10000)return v.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    if(v>=1000) return v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return v.toFixed(2);
+  }
+
+  const track=document.getElementById('apxTrack');
+  if(!track)return;
+
+  function makeSet(){
+    return state.map(s=>{
+      const d=document.createElement('div');
+      d.className='apx-item'+(s.apex?' apx-item-apex':'');
+      d.innerHTML=`<span class="apx-code">${s.id}</span><span class="apx-val" data-val="${s.id}">${fmt(s.cur)}</span><span class="apx-chg-up" data-chg="${s.id}">▲0.000%</span>`;
+      return d;
+    });
+  }
+  function makeSep(){
+    const d=document.createElement('div');
+    d.className='apx-item apx-item-apex';
+    d.innerHTML='<span class="apx-code" style="font-size:.5rem;letter-spacing:.18em;color:var(--gold-d)">APEX SIGNAL FEED</span>';
+    return d;
+  }
+  makeSet().forEach(el=>track.appendChild(el));
+  track.appendChild(makeSep());
+  makeSet().forEach(el=>track.appendChild(el));
+  track.appendChild(makeSep());
+
+  const vn={},cn={};
+  track.querySelectorAll('[data-val]').forEach(el=>{const k=el.dataset.val;(vn[k]||(vn[k]=[])).push(el);});
+  track.querySelectorAll('[data-chg]').forEach(el=>{const k=el.dataset.chg;(cn[k]||(cn[k]=[])).push(el);});
+
+  function update(){
+    state.forEach(s=>{
+      const c=((s.cur-s.prev)/s.prev)*100;
+      const sign=c>=0;
+      const cStr=(sign?'▲':'▼')+Math.abs(c).toFixed(3)+'%';
+      (vn[s.id]||[]).forEach(el=>el.textContent=fmt(s.cur));
+      (cn[s.id]||[]).forEach(el=>{el.textContent=cStr;el.className=sign?'apx-chg-up':'apx-chg-dn';});
+    });
+  }
+
+  function run(){state.forEach(tick);update();}
+  run(); setInterval(run,1400);
+
+  const sc=document.getElementById('apxScroll');
+  if(sc){
+    sc.addEventListener('mouseenter',()=>track.style.animationPlayState='paused');
+    sc.addEventListener('mouseleave',()=>track.style.animationPlayState='running');
+  }
+})();
+</script>
+</body>
+
+</body>
+</html>

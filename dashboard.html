@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Investor Login | ApexCore Capital™</title>
+<meta name="description" content="ApexCore Capital investor portal login — secure access to your portfolio dashboard."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --blk:#050505;--c1:#0d0c08;--c2:#131209;--c3:#1a1810;
+  --gold:#c9a84c;--gold-l:#e4c46a;--gold-d:#9e7e30;
+  --gold-b:rgba(201,168,76,.18);--gold-g:rgba(201,168,76,.08);
+  --w:#fff;--ow:#e8e2ce;--mu:#7a7060;--mu2:#52493c;
+  --ff:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+  --r:10px;--rl:18px;--tr:.26s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--fb);background:var(--blk);color:var(--w);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--c1)}
+::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:2px}
+::selection{background:var(--gold);color:var(--blk)}
+h1,h2,h3,h4{font-family:var(--ff);font-weight:700;line-height:1.13}
+a{text-decoration:none;color:inherit}
+
+body::before{content:'';position:fixed;inset:0;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.028'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5}
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(201,168,76,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.016) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0}
+.radial-glow{position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(201,168,76,.05),transparent 65%);pointer-events:none;z-index:0}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes shimmer{0%{background-position:-300% center}100%{background-position:300% center}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.28)}50%{box-shadow:0 0 0 10px rgba(201,168,76,0)}}
+@keyframes apxScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes apxPulse2{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* ── APX STRIP ── */
+.apx-strip{position:fixed;top:0;left:0;right:0;z-index:1000;height:30px;display:flex;align-items:center;overflow:hidden}
+.apx-strip-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,3,1,.98),rgba(7,6,3,.97) 50%,rgba(4,3,1,.98));border-bottom:1px solid rgba(201,168,76,.22)}
+.apx-strip-line{position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.5) 50%,transparent)}
+.apx-live{position:relative;z-index:2;flex-shrink:0;display:flex;align-items:center;gap:.32rem;padding:0 .75rem 0 .85rem;border-right:1px solid rgba(201,168,76,.15);height:100%}
+.apx-live-dot{width:6px;height:6px;border-radius:50%;background:#00c35f;box-shadow:0 0 6px rgba(0,195,95,.7);animation:apxPulse2 1.5s ease-in-out infinite}
+.apx-live-label{font-family:var(--ff);font-size:.52rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d)}
+.apx-scroll{position:relative;z-index:2;flex:1;overflow:hidden;height:100%}
+.apx-track{display:flex;align-items:center;height:100%;animation:apxScroll 110s linear infinite;width:max-content;white-space:nowrap}
+.apx-item{display:inline-flex;align-items:center;gap:.38rem;padding:0 1.05rem;border-right:1px solid rgba(201,168,76,.07);height:100%}
+.apx-code{font-family:var(--ff);font-size:.6rem;font-weight:700;letter-spacing:.06em;color:var(--mu)}
+.apx-val{font-family:var(--ff);font-size:.63rem;font-weight:800;color:var(--ow)}
+.apx-chg-up{font-size:.57rem;font-weight:700;color:#00c35f}
+.apx-chg-dn{font-size:.57rem;font-weight:700;color:#e05555}
+.apx-item-apex .apx-code{color:var(--gold-d)}
+.apx-item-apex .apx-val{color:var(--gold);text-shadow:0 0 12px rgba(201,168,76,.35)}
+.apx-fade-l,.apx-fade-r{position:absolute;top:0;bottom:0;width:80px;z-index:3;pointer-events:none}
+.apx-fade-l{left:0;background:linear-gradient(90deg,rgba(4,3,1,.98),transparent)}
+.apx-fade-r{right:0;background:linear-gradient(270deg,rgba(4,3,1,.98),transparent)}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:30px;left:0;right:0;z-index:999;height:58px;display:flex;align-items:center;padding:0 1.25rem;background:rgba(5,4,2,.94);backdrop-filter:blur(28px);border-bottom:1px solid var(--gold-b);transition:var(--tr)}
+.navbar.scrolled{border-bottom-color:rgba(201,168,76,.09)}
+.nav-logo{font-family:var(--ff);font-size:1.1rem;font-weight:800;letter-spacing:-.02em;flex-shrink:0}
+.nav-logo span{color:var(--gold)}
+.nav-logo sup{font-size:.38em;color:var(--gold-d);vertical-align:super;font-weight:600}
+.nav-list{display:flex;align-items:center;gap:0;list-style:none;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-item{position:relative}
+.nav-link{display:flex;align-items:center;gap:.22rem;font-size:.72rem;font-weight:500;color:var(--mu);padding:.38rem .58rem;border-radius:5px;transition:color var(--tr),background var(--tr);white-space:nowrap;cursor:pointer}
+.nav-link:hover,.nav-link.active{color:var(--w);background:rgba(255,255,255,.04)}
+.nav-link svg{flex-shrink:0;transition:transform var(--tr)}
+.nav-item:hover>.nav-link svg{transform:rotate(180deg)}
+.drop{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%) translateY(6px);background:#0c0b07;border:1px solid var(--gold-b);border-radius:14px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 24px 60px rgba(0,0,0,.75);z-index:500;min-width:185px;padding:.9rem}
+.nav-item:hover .drop{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.drop.mega{min-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+.drop-col{padding:1.1rem}
+.drop-col+.drop-col{border-left:1px solid var(--gold-b);background:rgba(201,168,76,.02)}
+.drop-head{font-family:var(--ff);font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);padding-bottom:.45rem;margin-bottom:.45rem;border-bottom:1px solid var(--gold-b)}
+.d-item{display:flex;align-items:center;gap:.5rem;padding:.38rem .55rem;border-radius:6px;font-size:.76rem;color:var(--ow);transition:background var(--tr),color var(--tr);cursor:pointer}
+.d-item:hover{background:rgba(201,168,76,.08);color:var(--gold-l)}
+.d-item svg{color:var(--gold-d);flex-shrink:0;opacity:.65}
+.d-new{font-size:.54rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.08rem .4rem;border-radius:3px;background:rgba(201,168,76,.14);color:var(--gold-l);border:1px solid rgba(201,168,76,.26);margin-left:.2rem}
+.m-item{display:flex;align-items:flex-start;gap:.6rem;padding:.5rem .55rem;border-radius:7px;cursor:pointer;transition:background var(--tr)}
+.m-item:hover{background:rgba(201,168,76,.07)}
+.m-ico{width:30px;height:30px;border-radius:6px;background:var(--gold-g);border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0;margin-top:1px}
+.m-title{font-family:var(--ff);font-size:.76rem;font-weight:600;color:var(--w);margin-bottom:.1rem}
+.m-desc{font-size:.68rem;color:var(--mu);line-height:1.42}
+.nav-right{display:flex;align-items:center;gap:.55rem;flex-shrink:0;margin-left:auto}
+.nav-glob{font-size:.68rem;color:var(--mu);display:flex;align-items:center;gap:.25rem;padding:.3rem .65rem;border:1px solid var(--gold-b);border-radius:5px;cursor:pointer;transition:all var(--tr)}
+.nav-glob:hover{border-color:var(--gold);color:var(--gold-l)}
+.nav-cta{background:var(--gold);color:var(--blk);padding:.34rem .82rem;border-radius:6px;font-family:var(--ff);font-size:.7rem;font-weight:700;letter-spacing:.02em;transition:all var(--tr);flex-shrink:0;white-space:nowrap}
+.nav-cta:hover{background:var(--gold-l);transform:translateY(-1px)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:9px 10px;z-index:1001;flex-shrink:0;margin-left:.5rem;border:1px solid rgba(201,168,76,.28);border-radius:8px;background:rgba(201,168,76,.06);transition:border-color var(--tr),background var(--tr)}
+.burger:hover{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.13)}
+.burger span{display:block;width:22px;height:2px;background:var(--ow);border-radius:2px;transition:var(--tr)}
+
+/* ── MOB NAV ── */
+.mob-overlay{display:none;position:fixed;top:30px;left:0;right:0;bottom:0;z-index:1000;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s ease}
+.mob-overlay.open{display:block;opacity:1}
+.mob-nav{display:none;position:fixed;top:30px;right:0;bottom:0;z-index:1001;width:min(52vw,340px);background:linear-gradient(180deg,#0a0907,#060503);border-left:1px solid var(--gold-b);backdrop-filter:blur(40px);flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;transform:translateX(100%);transition:transform .38s cubic-bezier(.4,0,.2,1);box-shadow:-24px 0 80px rgba(0,0,0,.65)}
+.mob-nav.open{display:flex;transform:translateX(0)}
+@media(max-width:480px){.mob-nav{width:min(80vw,320px)}}
+.mob-header{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1rem;border-bottom:1px solid var(--gold-b);position:sticky;top:0;background:rgba(10,8,5,.98);z-index:10;flex-shrink:0}
+.mob-logo{font-family:var(--ff);font-size:.95rem;font-weight:800}
+.mob-logo span{color:var(--gold)}
+.mob-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(201,168,76,.04);transition:all .3s ease;position:relative;overflow:hidden}
+.mob-close:hover{border-color:var(--gold);background:rgba(201,168,76,.12);box-shadow:0 0 18px rgba(201,168,76,.28);transform:rotate(90deg)}
+.mob-close-bar{position:absolute;width:15px;height:1.8px;border-radius:2px;background:var(--mu);left:50%;top:50%;margin-left:-7.5px;margin-top:-.9px}
+.mob-close-bar-a{transform:rotate(45deg)}
+.mob-close-bar-b{transform:rotate(-45deg)}
+.mob-close:hover .mob-close-bar{background:var(--gold-l)}
+.mob-body{flex:1;padding:.75rem .85rem 1.2rem}
+.mob-section-label{font-family:var(--ff);font-size:.55rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin:1rem 0 .4rem;display:flex;align-items:center;gap:.45rem}
+.mob-section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.2),transparent)}
+.mob-link{display:flex;align-items:center;justify-content:space-between;gap:.55rem;padding:.58rem .75rem;border-radius:9px;font-family:var(--ff);font-size:.8rem;font-weight:600;color:var(--ow);transition:all var(--tr);border:1px solid transparent;margin-bottom:.22rem}
+.mob-link:hover,.mob-link:active{background:rgba(201,168,76,.07);border-color:var(--gold-b);color:var(--gold-l)}
+.mob-link-label{flex:1;display:flex;align-items:center;gap:.45rem}
+.mob-link-ico{width:28px;height:28px;border-radius:7px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mob-link-ico svg{stroke:var(--gold-d)}
+.mob-link>svg{opacity:.35;flex-shrink:0}
+.mob-badge-new{font-size:.55rem;font-weight:700;padding:.1rem .42rem;border-radius:3px;background:rgba(201,168,76,.14);color:var(--gold-l);border:1px solid rgba(201,168,76,.3)}
+.mob-cta-group{padding:.85rem;border-top:1px solid var(--gold-b);display:flex;flex-direction:column;gap:.6rem;flex-shrink:0;background:linear-gradient(180deg,rgba(201,168,76,.02),rgba(201,168,76,.05))}
+.mob-cta-main{display:flex;align-items:center;justify-content:center;gap:.4rem;background:var(--gold);color:var(--blk);padding:.78rem;border-radius:9px;font-family:var(--ff);font-size:.82rem;font-weight:700;transition:all var(--tr)}
+.mob-cta-main:hover{background:var(--gold-l)}
+.mob-cta-secondary{display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--gold-b);color:var(--ow);padding:.68rem;border-radius:9px;font-family:var(--ff);font-size:.76rem;font-weight:600;transition:all var(--tr)}
+.mob-cta-secondary:hover{border-color:var(--gold);color:var(--gold-l)}
+.mob-reg-row{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.mob-reg-chip{font-size:.56rem;color:var(--mu2);display:flex;align-items:center;gap:.28rem}
+.mob-reg-chip svg{color:var(--gold-d)}
+
+@media(max-width:1080px){.nav-list{display:none}.nav-glob{display:none}.burger{display:flex}}
+
+/* ── LOGIN LAYOUT ── */
+.login-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:6.5rem 1.25rem 3rem;position:relative;z-index:1}
+.login-card{background:rgba(14,12,7,.92);border:1px solid rgba(201,168,76,.25);border-radius:22px;padding:2.8rem 2.5rem;max-width:420px;width:100%;position:relative;animation:fadeUp .6s ease both}
+.login-card::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+.login-logo{font-family:var(--ff);font-size:1.2rem;font-weight:800;margin-bottom:.3rem;letter-spacing:-.02em}
+.login-logo span{color:var(--gold)}
+.login-logo sup{font-size:.38em;color:var(--gold-d);vertical-align:super;font-weight:600}
+.login-portal-tag{font-size:.6rem;color:var(--mu);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.8rem;display:block;font-family:var(--ff)}
+.login-title{font-size:1.35rem;font-weight:700;margin-bottom:.5rem;font-family:var(--ff)}
+.login-sub{font-size:.83rem;color:var(--mu);margin-bottom:1.9rem;line-height:1.6}
+
+.inp-group{margin-bottom:.85rem}
+.inp-label{display:block;font-family:var(--ff);font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:.42rem}
+.auth-inp{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.2);border-radius:9px;padding:.72rem 1rem;color:var(--w);font-family:var(--fb);font-size:.88rem;outline:none;transition:border-color .24s ease}
+.auth-inp:focus{border-color:var(--gold)}
+.auth-inp::placeholder{color:var(--mu2)}
+.auth-inp.error{border-color:#e05555;animation:shake .4s ease}
+
+.forgot-link{display:block;text-align:right;font-size:.7rem;color:var(--mu);margin-top:-.45rem;margin-bottom:1.4rem;transition:color var(--tr)}
+.forgot-link:hover{color:var(--gold-l)}
+
+.error-msg{display:none;background:rgba(224,85,85,.08);border:1px solid rgba(224,85,85,.22);border-radius:8px;padding:.6rem .9rem;font-size:.76rem;color:#e05555;margin-bottom:.9rem;text-align:center}
+.error-msg.show{display:block}
+
+.btn-login{width:100%;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.82rem 1.6rem;border-radius:9px;font-family:var(--ff);font-size:.85rem;font-weight:700;letter-spacing:.03em;cursor:pointer;border:none;background:var(--gold);color:var(--blk);transition:all var(--tr);margin-bottom:1rem;animation:glowPulse 2.5s ease-in-out infinite}
+.btn-login:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 12px 32px rgba(201,168,76,.28)}
+.btn-login:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.login-divider{text-align:center;font-size:.68rem;color:var(--mu2);margin-bottom:.9rem;position:relative}
+.login-divider::before,.login-divider::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:rgba(255,255,255,.06)}
+.login-divider::before{left:0}.login-divider::after{right:0}
+
+.login-demo{font-size:.7rem;color:var(--mu);text-align:center;line-height:1.6}
+.login-demo a{color:var(--gold);transition:color var(--tr)}
+.login-demo a:hover{color:var(--gold-l)}
+
+.login-security{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.sec-chip{font-size:.6rem;color:var(--mu2);display:flex;align-items:center;gap:.28rem}
+.sec-chip svg{color:var(--gold-d)}
+
+.pass-wrap{position:relative}
+.pass-wrap .auth-inp{padding-right:2.6rem}
+.eye-btn{position:absolute;right:.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--mu);padding:0;display:flex;align-items:center;transition:color var(--tr)}
+.eye-btn:hover{color:var(--gold-l)}
+
+.login-footer{position:relative;z-index:1;padding:1.2rem 1.25rem;border-top:1px solid rgba(255,255,255,.04);background:rgba(0,0,0,.18);text-align:center}
+.login-footer p{font-size:.6rem;color:var(--mu2);max-width:700px;margin:0 auto;line-height:1.55}
+.login-footer a{color:var(--gold-d);transition:color var(--tr)}
+.login-footer a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- APX STRIP -->
+<div class="apx-strip" id="apxStrip">
+  <div class="apx-strip-bg"></div>
+  <div class="apx-strip-line"></div>
+  <div class="apx-live"><span class="apx-live-dot"></span><span class="apx-live-label">Live</span></div>
+  <div class="apx-scroll" id="apxScroll">
+    <div class="apx-track" id="apxTrack"></div>
+  </div>
+  <div class="apx-fade-l"></div>
+  <div class="apx-fade-r"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">Apex<span>Core</span><sup>™</sup></a>
+  <ul class="nav-list">
+    <li class="nav-item">
+      <span class="nav-link">Company <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+      <div class="drop">
+        <div class="drop-head">About</div>
+        <a href="about.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Our Story &amp; Mission</a>
+        <a href="team.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Leadership Team</a>
+        <a href="careers.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Careers <span class="d-new">Hiring</span></a>
+        <a href="contact.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/></svg>Contact Us</a>
+        <a href="dashboard.html" class="d-item" style="color:var(--gold);font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Investor Dashboard <span class="d-new">Live</span></a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <span class="nav-link">Strategies <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+      <div class="drop mega">
+        <div class="drop-col">
+          <div class="drop-head">AI &amp; Quant</div>
+          <a href="services.html#algo" class="m-item"><div class="m-ico">🤖</div><div><div class="m-title">Algorithmic Trading</div><div class="m-desc">HFT &amp; systematic equity · Sharpe 1.94</div></div></a>
+          <a href="services.html#quant" class="m-item"><div class="m-ico">📊</div><div><div class="m-title">Quant Multi-Asset</div><div class="m-desc">Factor models across 40+ asset classes</div></div></a>
+          <a href="services.html#macro" class="m-item"><div class="m-ico">🌐</div><div><div class="m-title">Global Macro AI</div><div class="m-desc">G10 FX · US &amp; EU rates · NLP analysis</div></div></a>
+        </div>
+        <div class="drop-col">
+          <div class="drop-head">Investor Solutions</div>
+          <a href="services.html#inst" class="m-item"><div class="m-ico">🏦</div><div><div class="m-title">Institutional Mandates</div><div class="m-desc">Pensions · Sovereign funds · $250M+</div></div></a>
+          <a href="services.html#pw" class="m-item"><div class="m-ico">💼</div><div><div class="m-title">Private Wealth</div><div class="m-desc">HNWI &amp; family office AI portfolios</div></div></a>
+          <a href="services.html#risk" class="m-item"><div class="m-ico">🔒</div><div><div class="m-title">Risk Intelligence API</div><div class="m-desc">Real-time VaR · CVaR · Stress testing</div></div></a>
+        </div>
+      </div>
+    </li>
+    <li class="nav-item">
+      <span class="nav-link">Funds <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+      <div class="drop" style="min-width:205px">
+        <div class="drop-head">Vehicles</div>
+        <a href="portfolio.html#alpha" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>Alpha Fund LP (US) · +34.8%</a>
+        <a href="portfolio.html#ucits" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>UCITS Fund (EU) · +28.4%</a>
+        <a href="portfolio.html#macro" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>Quant Macro · +22.3%</a>
+        <a href="portfolio.html#retail" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>RetailEdge · +18.5%</a>
+        <a href="portfolio.html" class="d-item" style="color:var(--gold);font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5"/><polyline points="15 3 21 3 21 9"/></svg>Full Performance Report</a>
+      </div>
+    </li>
+    <li class="nav-item"><a href="about.html#markets" class="nav-link">Markets</a></li>
+    <li class="nav-item">
+      <span class="nav-link">Insights <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+      <div class="drop" style="min-width:178px">
+        <div class="drop-head">Knowledge</div>
+        <a href="insights.html#research" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12"/></svg>Market Research</a>
+        <a href="insights.html#ai" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>AI &amp; Quant Blog</a>
+        <a href="insights.html#white" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>White Papers</a>
+        <a href="faq.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg>FAQ</a>
+      </div>
+    </li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-glob"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10z"/></svg>USD</div>
+    <a href="contact.html" class="nav-cta">Get Started</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOB OVERLAY -->
+<div class="mob-overlay" id="mobOverlay"></div>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <div class="mob-header">
+    <span class="mob-logo">Apex<span>Core</span>™</span>
+    <button class="mob-close" id="mobClose" aria-label="Close menu">
+      <span class="mob-close-bar mob-close-bar-a"></span>
+      <span class="mob-close-bar mob-close-bar-b"></span>
+    </button>
+  </div>
+  <div class="mob-body" id="mobBody">
+    <div class="mob-section-label">Main</div>
+    <a href="index.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>Home</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="about.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>About Us</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="team.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>Leadership Team</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="dashboard.html" class="mob-link" style="color:var(--gold)"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>Investor Login <span class="mob-badge-new">Live</span></div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <div class="mob-section-label">Strategies</div>
+    <a href="services.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>All Strategies</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <div class="mob-section-label">Funds</div>
+    <a href="portfolio.html#alpha" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div>Alpha Fund LP +34.8%</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="portfolio.html#ucits" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>UCITS Fund (EU) +28.4%</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <div class="mob-section-label">Resources</div>
+    <a href="insights.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12"/></svg></div>Insights &amp; Research</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="careers.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/></svg></div>Careers <span class="mob-badge-new">Hiring</span></div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="faq.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg></div>FAQ</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+  </div>
+  <div class="mob-cta-group">
+    <a href="contact.html" class="mob-cta-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>Get Started</a>
+    <a href="dashboard.html" class="mob-cta-secondary">Investor Login</a>
+    <div class="mob-reg-row">
+      <div class="mob-reg-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>SEC Registered</div>
+      <div class="mob-reg-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>FCA Authorised</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-bg"></div>
+<div class="radial-glow"></div>
+
+<main class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">Apex<span>Core</span><sup>™</sup></div>
+    <span class="login-portal-tag">Investor Portal</span>
+
+    <h1 class="login-title">Access Dashboard</h1>
+    <p class="login-sub">Enter your investor credentials to view live portfolio analytics, positions, and performance reports.</p>
+
+    <div class="inp-group">
+      <label class="inp-label" for="email">Email Address</label>
+      <input type="email" id="email" class="auth-inp" placeholder="investor@institution.com" autocomplete="email"/>
+    </div>
+    <div class="inp-group">
+      <label class="inp-label" for="password">Password</label>
+      <div class="pass-wrap">
+        <input type="password" id="password" class="auth-inp" placeholder="••••••••••" autocomplete="current-password"/>
+        <button type="button" class="eye-btn" id="eyeBtn" aria-label="Toggle password visibility">
+          <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <a href="#" class="forgot-link">Forgot password?</a>
+
+    <div class="error-msg" id="errorMsg">
+      ⚠️ Invalid email or password. Please try again.
+    </div>
+
+    <button class="btn-login" id="loginBtn">
+      Sign In to Dashboard
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+    </button>
+
+    <div class="login-divider">or</div>
+    <p class="login-demo">No account? <a href="contact.html">Request investor access →</a></p>
+
+    <div class="login-security">
+      <span class="sec-chip"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>AES-256</span>
+      <span class="sec-chip"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>SOC 2 Type II</span>
+      <span class="sec-chip"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>SEC Regulated</span>
+    </div>
+  </div>
+</main>
+
+<footer class="login-footer">
+  <p>ApexCore Capital LLC is registered as an Investment Adviser with the U.S. Securities and Exchange Commission (SEC). ApexCore Capital Ltd is authorised and regulated by the Financial Conduct Authority (FCA), UK. Past performance is not indicative of future results. <a href="disclaimer.html">Disclaimer</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</footer>
+
+<script>
+// =============================================================
+// USER CREDENTIALS
+// Each entry: { email, password, redirect }
+// - email    : the login email (case-insensitive)
+// - password : the password (case-sensitive)
+// - redirect : the page to go to after successful login
+//
+// HOW TO ADD MORE USERS:
+// Copy the block below and add it to the USERS array,
+// separated by a comma. Example:
+//
+//   { email: 'newuser@company.com', password: 'MyPass123', redirect: 'newuser.html' },
+//
+// =============================================================
+const USERS = [
+  { email: 'gsiush@gmail.com',        password: 'Ueiyh4526',  redirect: 'gsiush.html'   },
+  { email: 'mmbullykennel@gmail.com', password: 'Outew123',   redirect: 'mmbully.html'  },
+  // ── ADD MORE USERS BELOW THIS LINE ──────────────────────────
+  // { email: 'alice@hedgefund.com',  password: 'AlicePass1',  redirect: 'alice.html'   },
+  // { email: 'bob@capital.com',      password: 'BobPass99',   redirect: 'bob.html'     },
+  // ────────────────────────────────────────────────────────────
+];
+
+function attemptLogin() {
+  const email    = document.getElementById('email').value.trim().toLowerCase();
+  const password = document.getElementById('password').value;
+  const errorEl  = document.getElementById('errorMsg');
+  const emailEl  = document.getElementById('email');
+  const passEl   = document.getElementById('password');
+
+  // Find matching user (email is case-insensitive, password is case-sensitive)
+  const match = USERS.find(u => u.email.toLowerCase() === email && u.password === password);
+
+  if (match) {
+    errorEl.classList.remove('show');
+    document.getElementById('loginBtn').textContent = 'Redirecting…';
+    document.getElementById('loginBtn').disabled = true;
+    window.location.href = match.redirect;
+  } else {
+    errorEl.classList.add('show');
+    emailEl.classList.add('error');
+    passEl.classList.add('error');
+    // Remove error styling after animation
+    setTimeout(() => {
+      emailEl.classList.remove('error');
+      passEl.classList.remove('error');
+    }, 600);
+  }
+}
+
+// Eye toggle
+document.getElementById('eyeBtn').addEventListener('click', function() {
+  const passEl = document.getElementById('password');
+  const eyeIcon = document.getElementById('eyeIcon');
+  const show = passEl.type === 'password';
+  passEl.type = show ? 'text' : 'password';
+  eyeIcon.innerHTML = show
+    ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+    : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+});
+
+document.getElementById('loginBtn').addEventListener('click', attemptLogin);
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') attemptLogin();
+});
+
+// Navbar scroll effect
+const nb = document.getElementById('navbar');
+window.addEventListener('scroll', () => nb.classList.toggle('scrolled', scrollY > 50));
+
+// Mobile nav
+const burger = document.getElementById('burger');
+const mob    = document.getElementById('mobNav');
+const closeBtn = document.getElementById('mobClose');
+const overlay  = document.getElementById('mobOverlay');
+function openMob(){mob.classList.add('open');overlay.classList.add('open');document.body.style.overflow='hidden';const sp=burger.querySelectorAll('span');sp[0].style.transform='rotate(45deg) translate(5px,5px)';sp[1].style.opacity='0';sp[2].style.transform='rotate(-45deg) translate(5px,-5px)';}
+function closeMob(){mob.classList.remove('open');overlay.classList.remove('open');document.body.style.overflow='';const sp=burger.querySelectorAll('span');sp[0].style.transform='';sp[1].style.opacity='1';sp[2].style.transform='';}
+burger.addEventListener('click', e => { e.stopPropagation(); mob.classList.contains('open') ? closeMob() : openMob(); });
+closeBtn.addEventListener('click', closeMob);
+overlay.addEventListener('click', closeMob);
+mob.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMob));
+
+// APX signal strip
+(function(){
+  const FEEDS=[{id:'ACX-a',p:3847.24,drift:.00042,vol:.0008,apex:true},{id:'QNX-1',p:1284.60,drift:.00018,vol:.0012,apex:false},{id:'VLT-7',p:492.38,drift:-.00006,vol:.0019,apex:false},{id:'MRX-D',p:2103.75,drift:.00031,vol:.0009,apex:false},{id:'SIG-b',p:718.92,drift:.00055,vol:.0014,apex:false},{id:'ALT-9',p:5620.10,drift:-.00011,vol:.0006,apex:false},{id:'KVX-3',p:339.47,drift:.00027,vol:.0022,apex:false},{id:'PHI-O',p:8814.55,drift:.00038,vol:.0007,apex:false},{id:'TRX-II',p:1057.83,drift:-.00008,vol:.0016,apex:false},{id:'NVX-4',p:247.19,drift:.00044,vol:.0021,apex:false},{id:'ZPH-G',p:4231.60,drift:.00009,vol:.0011,apex:false},{id:'ACX-S',p:2958.37,drift:.00035,vol:.0010,apex:true}];
+  const state=FEEDS.map(f=>({...f,cur:f.p,prev:f.p,mom:0}));
+  function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+  function tick(s){const dt=1/3600,Z=gauss();s.mom=s.mom*.85+Z*.15;const ret=(s.drift-s.vol*s.vol/2)*dt+s.vol*Math.sqrt(dt)*(Z*.75+s.mom*.25);s.prev=s.cur;s.cur=Math.max(s.cur*Math.exp(ret),.01);}
+  function fmt(v){if(v>=10000)return v.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');if(v>=1000)return v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return v.toFixed(2);}
+  const track=document.getElementById('apxTrack');if(!track)return;
+  function makeSet(){return state.map(s=>{const d=document.createElement('div');d.className='apx-item'+(s.apex?' apx-item-apex':'');d.innerHTML=`<span class="apx-code">${s.id}</span><span class="apx-val" data-val="${s.id}">${fmt(s.cur)}</span><span class="apx-chg-up" data-chg="${s.id}">0.000%</span>`;return d;});}
+  function makeSep(){const d=document.createElement('div');d.className='apx-item apx-item-apex';d.innerHTML='<span class="apx-code" style="font-size:.5rem;letter-spacing:.18em;color:var(--gold-d)">APEX SIGNAL FEED</span>';return d;}
+  makeSet().forEach(el=>track.appendChild(el));track.appendChild(makeSep());makeSet().forEach(el=>track.appendChild(el));track.appendChild(makeSep());
+  const vn={},cn={};
+  track.querySelectorAll('[data-val]').forEach(el=>{const k=el.dataset.val;(vn[k]||(vn[k]=[])).push(el);});
+  track.querySelectorAll('[data-chg]').forEach(el=>{const k=el.dataset.chg;(cn[k]||(cn[k]=[])).push(el);});
+  function update(){state.forEach(s=>{const c=((s.cur-s.prev)/s.prev)*100;const sign=c>=0;const cStr=(sign?'▲':'▼')+Math.abs(c).toFixed(3)+'%';(vn[s.id]||[]).forEach(el=>el.textContent=fmt(s.cur));(cn[s.id]||[]).forEach(el=>{el.textContent=cStr;el.className=sign?'apx-chg-up':'apx-chg-dn';});});}
+  function run(){state.forEach(tick);update();}run();setInterval(run,1400);
+  const sc=document.getElementById('apxScroll');if(sc){sc.addEventListener('mouseenter',()=>track.style.animationPlayState='paused');sc.addEventListener('mouseleave',()=>track.style.animationPlayState='running');}
+})();
+</script>
+</body>
+</html>

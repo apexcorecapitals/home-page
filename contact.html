@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Contact Us | ApexCore Capital™</title>
+<meta name="description" content="Contact ApexCore Capital investor relations team. Schedule institutional briefings, request fund documentation, or enquire about investment strategies."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --blk:#050505;--c1:#0d0c08;--c2:#131209;--c3:#1a1810;
+  --gold:#c9a84c;--gold-l:#e4c46a;--gold-d:#9e7e30;
+  --gold-b:rgba(201,168,76,.18);--gold-g:rgba(201,168,76,.08);
+  --w:#fff;--ow:#e8e2ce;--mu:#7a7060;--mu2:#52493c;
+  --ff:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+  --r:10px;--rl:18px;--tr:.26s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--fb);background:var(--blk);color:var(--w);line-height:1.6;overflow-x:hidden;max-width:100vw}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--c1)}
+::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:2px}
+::selection{background:var(--gold);color:var(--blk)}
+h1,h2,h3,h4{font-family:var(--ff);font-weight:700;line-height:1.13}
+h1{font-size:clamp(1.75rem,5vw,3.6rem)}
+h2{font-size:clamp(1.4rem,3vw,2.4rem)}
+h3{font-size:clamp(.9rem,2vw,1.15rem)}
+p{color:var(--ow);font-weight:300}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 1.25rem;width:100%}
+section{padding:5rem 0}
+img,svg{max-width:100%}
+body::before{content:'';position:fixed;inset:0;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.028'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5}
+.label{font-family:var(--ff);font-size:.65rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.75rem}
+.grid-bg{background-image:linear-gradient(rgba(201,168,76,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.016) 1px,transparent 1px);background-size:72px 72px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{0%{background-position:-300% center}100%{background-position:300% center}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes spinCW{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spinCCW{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.28)}50%{box-shadow:0 0 0 10px rgba(201,168,76,0)}}
+@keyframes barFill{from{width:0}to{width:var(--w-end,70%)}}
+@keyframes apxScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes apxPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+@keyframes countUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+[data-reveal].visible{opacity:1;transform:translateY(0)}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.6rem;border-radius:8px;font-family:var(--ff);font-size:.82rem;font-weight:600;letter-spacing:.03em;cursor:pointer;border:none;transition:all var(--tr);white-space:nowrap}
+.btn-p{background:var(--gold);color:var(--blk)}
+.btn-p:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.24)}
+.btn-o{background:transparent;color:var(--w);border:1px solid var(--gold-b)}
+.btn-o:hover{border-color:var(--gold);color:var(--gold-l);transform:translateY(-2px)}
+.btn-sm{padding:.48rem 1.1rem;font-size:.76rem}
+.card{background:rgba(14,12,7,.82);border:1px solid var(--gold-b);border-radius:var(--rl);padding:1.6rem;backdrop-filter:blur(12px);transition:all var(--tr);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity var(--tr)}
+.card:hover{border-color:rgba(201,168,76,.38);transform:translateY(-3px);box-shadow:0 18px 50px rgba(201,168,76,.08)}
+.card:hover::before{opacity:1}
+.sec-head{text-align:center;margin-bottom:3.5rem}
+.sec-head h2{margin-bottom:.8rem}
+.sec-head p{max-width:520px;margin:0 auto;color:var(--mu);font-size:.93rem}
+.badge{display:inline-block;padding:.2rem .7rem;border-radius:100px;font-size:.65rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.bg{background:var(--gold-g);color:var(--gold);border:1px solid rgba(201,168,76,.22)}
+.bs{background:rgba(185,185,185,.07);color:#bbb;border:1px solid rgba(185,185,185,.16)}
+.bgr{background:rgba(0,195,95,.07);color:#00c35f;border:1px solid rgba(0,195,95,.18)}
+
+/* ── APX STRIP ── */
+@keyframes apxPulse2{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.apx-strip{position:fixed;top:0;left:0;right:0;z-index:1000;height:30px;display:flex;align-items:center;overflow:hidden}
+.apx-strip-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,3,1,.98),rgba(7,6,3,.97) 50%,rgba(4,3,1,.98));border-bottom:1px solid rgba(201,168,76,.22)}
+.apx-strip-line{position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.5) 50%,transparent)}
+.apx-live{position:relative;z-index:2;flex-shrink:0;display:flex;align-items:center;gap:.32rem;padding:0 .75rem 0 .85rem;border-right:1px solid rgba(201,168,76,.15);height:100%}
+.apx-live-dot{width:6px;height:6px;border-radius:50%;background:#00c35f;box-shadow:0 0 6px rgba(0,195,95,.7);animation:apxPulse2 1.5s ease-in-out infinite}
+.apx-live-label{font-family:var(--ff);font-size:.52rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d)}
+.apx-scroll{position:relative;z-index:2;flex:1;overflow:hidden;height:100%}
+.apx-track{display:flex;align-items:center;height:100%;animation:apxScroll 110s linear infinite;width:max-content;white-space:nowrap}
+.apx-item{display:inline-flex;align-items:center;gap:.38rem;padding:0 1.05rem;border-right:1px solid rgba(201,168,76,.07);height:100%}
+.apx-code{font-family:var(--ff);font-size:.6rem;font-weight:700;letter-spacing:.06em;color:var(--mu)}
+.apx-val{font-family:var(--ff);font-size:.63rem;font-weight:800;color:var(--ow)}
+.apx-chg-up{font-size:.57rem;font-weight:700;color:#00c35f}
+.apx-chg-dn{font-size:.57rem;font-weight:700;color:#e05555}
+.apx-item-apex .apx-code{color:var(--gold-d)}
+.apx-item-apex .apx-val{color:var(--gold);text-shadow:0 0 12px rgba(201,168,76,.35)}
+.apx-fade-l,.apx-fade-r{position:absolute;top:0;bottom:0;width:80px;z-index:3;pointer-events:none}
+.apx-fade-l{left:0;background:linear-gradient(90deg,rgba(4,3,1,.98),transparent)}
+.apx-fade-r{right:0;background:linear-gradient(270deg,rgba(4,3,1,.98),transparent)}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:30px;left:0;right:0;z-index:999;height:58px;display:flex;align-items:center;padding:0 1.25rem;background:rgba(5,4,2,.94);backdrop-filter:blur(28px);border-bottom:1px solid var(--gold-b);transition:var(--tr)}
+.navbar.scrolled{border-bottom-color:rgba(201,168,76,.09)}
+.nav-logo{font-family:var(--ff);font-size:1.1rem;font-weight:800;letter-spacing:-.02em;flex-shrink:0}
+.nav-logo span{color:var(--gold)}
+.nav-logo sup{font-size:.38em;color:var(--gold-d);vertical-align:super;font-weight:600}
+.nav-list{display:flex;align-items:center;gap:0;list-style:none;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-item{position:relative}
+.nav-link{display:flex;align-items:center;gap:.22rem;font-size:.72rem;font-weight:500;color:var(--mu);padding:.38rem .58rem;border-radius:5px;transition:color var(--tr),background var(--tr);white-space:nowrap;cursor:pointer}
+.nav-link:hover,.nav-link.active{color:var(--w);background:rgba(255,255,255,.04)}
+.nav-link svg{flex-shrink:0;transition:transform var(--tr)}
+.nav-item:hover>.nav-link svg{transform:rotate(180deg)}
+.drop{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%) translateY(6px);background:#0c0b07;border:1px solid var(--gold-b);border-radius:14px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 24px 60px rgba(0,0,0,.75);z-index:500;min-width:185px;padding:.9rem}
+.nav-item:hover .drop{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.drop.mega{min-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+.drop-col{padding:1.1rem}
+.drop-col+.drop-col{border-left:1px solid var(--gold-b);background:rgba(201,168,76,.02)}
+.drop-head{font-family:var(--ff);font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);padding-bottom:.45rem;margin-bottom:.45rem;border-bottom:1px solid var(--gold-b)}
+.d-item{display:flex;align-items:center;gap:.5rem;padding:.38rem .55rem;border-radius:6px;font-size:.76rem;color:var(--ow);transition:background var(--tr),color var(--tr);cursor:pointer}
+.d-item:hover{background:rgba(201,168,76,.08);color:var(--gold-l)}
+.d-item svg{color:var(--gold-d);flex-shrink:0;opacity:.65}
+.d-new{font-size:.54rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.08rem .4rem;border-radius:3px;background:rgba(201,168,76,.14);color:var(--gold-l);border:1px solid rgba(201,168,76,.26);margin-left:.2rem}
+.m-item{display:flex;align-items:flex-start;gap:.6rem;padding:.5rem .55rem;border-radius:7px;cursor:pointer;transition:background var(--tr)}
+.m-item:hover{background:rgba(201,168,76,.07)}
+.m-ico{width:30px;height:30px;border-radius:6px;background:var(--gold-g);border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0;margin-top:1px}
+.m-title{font-family:var(--ff);font-size:.76rem;font-weight:600;color:var(--w);margin-bottom:.1rem}
+.m-desc{font-size:.68rem;color:var(--mu);line-height:1.42}
+.nav-right{display:flex;align-items:center;gap:.55rem;flex-shrink:0;margin-left:auto}
+.nav-glob{font-size:.68rem;color:var(--mu);display:flex;align-items:center;gap:.25rem;padding:.3rem .65rem;border:1px solid var(--gold-b);border-radius:5px;cursor:pointer;transition:all var(--tr)}
+.nav-glob:hover{border-color:var(--gold);color:var(--gold-l)}
+.nav-cta{background:var(--gold);color:var(--blk);padding:.34rem .82rem;border-radius:6px;font-family:var(--ff);font-size:.7rem;font-weight:700;letter-spacing:.02em;transition:all var(--tr);flex-shrink:0;white-space:nowrap}
+.nav-cta:hover{background:var(--gold-l);transform:translateY(-1px)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:9px 10px;z-index:1001;flex-shrink:0;margin-left:.5rem;border:1px solid rgba(201,168,76,.28);border-radius:8px;background:rgba(201,168,76,.06);transition:border-color var(--tr),background var(--tr)}
+.burger:hover{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.13)}
+.burger span{display:block;width:22px;height:2px;background:var(--ow);border-radius:2px;transition:var(--tr)}
+
+/* ── MOB NAV ── */
+.mob-overlay{display:none;position:fixed;top:30px;left:0;right:0;bottom:0;z-index:1000;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .35s ease}
+.mob-overlay.open{display:block;opacity:1}
+.mob-nav{display:none;position:fixed;top:30px;right:0;bottom:0;z-index:1001;width:min(52vw,340px);background:linear-gradient(180deg,#0a0907,#060503);border-left:1px solid var(--gold-b);backdrop-filter:blur(40px);flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;transform:translateX(100%);transition:transform .38s cubic-bezier(.4,0,.2,1);box-shadow:-24px 0 80px rgba(0,0,0,.65)}
+.mob-nav.open{display:flex;transform:translateX(0)}
+@media(max-width:480px){.mob-nav{width:min(80vw,320px)}}
+.mob-header{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1rem;border-bottom:1px solid var(--gold-b);position:sticky;top:0;background:rgba(10,8,5,.98);z-index:10;flex-shrink:0}
+.mob-logo{font-family:var(--ff);font-size:.95rem;font-weight:800}
+.mob-logo span{color:var(--gold)}
+.mob-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold-b);display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(201,168,76,.04);transition:all .3s ease;position:relative;overflow:hidden}
+.mob-close:hover{border-color:var(--gold);background:rgba(201,168,76,.12);box-shadow:0 0 18px rgba(201,168,76,.28);transform:rotate(90deg)}
+.mob-close-bar{position:absolute;width:15px;height:1.8px;border-radius:2px;background:var(--mu);left:50%;top:50%;margin-left:-7.5px;margin-top:-.9px}
+.mob-close-bar-a{transform:rotate(45deg)}
+.mob-close-bar-b{transform:rotate(-45deg)}
+.mob-close:hover .mob-close-bar{background:var(--gold-l)}
+.mob-body{flex:1;padding:.75rem .85rem 1.2rem}
+.mob-section-label{font-family:var(--ff);font-size:.55rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin:1rem 0 .4rem;display:flex;align-items:center;gap:.45rem}
+.mob-section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.2),transparent)}
+.mob-link{display:flex;align-items:center;justify-content:space-between;gap:.55rem;padding:.58rem .75rem;border-radius:9px;font-family:var(--ff);font-size:.8rem;font-weight:600;color:var(--ow);transition:all var(--tr);border:1px solid transparent;margin-bottom:.22rem}
+.mob-link:hover,.mob-link:active{background:rgba(201,168,76,.07);border-color:var(--gold-b);color:var(--gold-l)}
+.mob-link-label{flex:1;display:flex;align-items:center;gap:.45rem}
+.mob-link-ico{width:28px;height:28px;border-radius:7px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mob-link-ico svg{stroke:var(--gold-d)}
+.mob-link>svg{opacity:.35;flex-shrink:0}
+.mob-badge-new{font-size:.55rem;font-weight:700;padding:.1rem .42rem;border-radius:3px;background:rgba(201,168,76,.14);color:var(--gold-l);border:1px solid rgba(201,168,76,.3)}
+.mob-cta-group{padding:.85rem;border-top:1px solid var(--gold-b);display:flex;flex-direction:column;gap:.6rem;flex-shrink:0;background:linear-gradient(180deg,rgba(201,168,76,.02),rgba(201,168,76,.05))}
+.mob-cta-main{display:flex;align-items:center;justify-content:center;gap:.4rem;background:var(--gold);color:var(--blk);padding:.78rem;border-radius:9px;font-family:var(--ff);font-size:.82rem;font-weight:700;transition:all var(--tr)}
+.mob-cta-main:hover{background:var(--gold-l)}
+.mob-cta-secondary{display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--gold-b);color:var(--ow);padding:.68rem;border-radius:9px;font-family:var(--ff);font-size:.76rem;font-weight:600;transition:all var(--tr)}
+.mob-cta-secondary:hover{border-color:var(--gold);color:var(--gold-l)}
+.mob-reg-row{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.mob-reg-chip{font-size:.56rem;color:var(--mu2);display:flex;align-items:center;gap:.28rem}
+.mob-reg-chip svg{color:var(--gold-d)}
+
+/* ── PAGE HERO ── */
+.page-hero{padding:9rem 0 5rem;position:relative;overflow:hidden;background:var(--c1)}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(201,168,76,.07),transparent 65%);pointer-events:none}
+.page-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.018) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.page-hero-inner{position:relative;z-index:2;max-width:780px}
+.page-hero-pill{display:inline-flex;align-items:center;gap:.45rem;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.16);border-radius:100px;padding:.32rem .9rem;margin-bottom:1.4rem;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);animation:fadeUp .6s ease both}
+.page-hero-pill .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:pulseDot 1.8s infinite}
+.page-hero h1{animation:fadeUp .7s .08s ease both;margin-bottom:1.1rem}
+.page-hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold-l),var(--gold),var(--gold-d),var(--gold));background-size:250% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 5s linear infinite}
+.page-hero-desc{font-size:.93rem;color:var(--mu);line-height:1.78;max-width:560px;animation:fadeUp .7s .16s ease both;margin-bottom:1.8rem}
+.page-hero-meta{display:flex;flex-wrap:wrap;gap:.65rem;animation:fadeUp .7s .24s ease both}
+.ph-chip{display:inline-flex;align-items:center;gap:.32rem;font-size:.68rem;color:var(--mu2);padding:.3rem .7rem;border:1px solid rgba(201,168,76,.14);border-radius:100px;background:rgba(201,168,76,.04)}
+.ph-chip svg{color:var(--gold-d)}
+
+/* ── FOOTER ── */
+.footer{background:var(--c1);border-top:1px solid var(--gold-b)}
+.footer-top{padding:3rem 0 0}
+.footer-main{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:2rem;padding-bottom:2.4rem;border-bottom:1px solid rgba(255,255,255,.05)}
+.fb-logo{font-family:var(--ff);font-size:1.05rem;font-weight:800;letter-spacing:-.02em;display:inline-block;margin-bottom:.65rem}
+.fb-logo span{color:var(--gold)}
+.fb-logo sup{font-size:.38em;color:var(--gold-d);vertical-align:super;font-weight:600}
+.fb-desc{font-size:.77rem;color:var(--mu);line-height:1.68;max-width:210px;margin-bottom:.9rem}
+.fcol h5{font-family:var(--ff);font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:.85rem}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:.42rem}
+.fcol ul li a{display:inline-flex;align-items:center;gap:.28rem;font-size:.76rem;color:rgba(255,255,255,.4);transition:all var(--tr)}
+.fcol ul li a:hover{color:var(--gold-l);transform:translateX(2px)}
+.footer-nl{border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);padding:1.5rem 0}
+.nl-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.nl-text h4{font-family:var(--ff);font-size:.88rem;font-weight:700;margin-bottom:.18rem}
+.nl-text p{font-size:.75rem;color:var(--mu);margin:0}
+.nl-form{display:flex;gap:.42rem;flex-shrink:0}
+.nl-input{width:220px;background:rgba(255,255,255,.04);border:1px solid var(--gold-b);border-radius:6px;padding:.5rem .82rem;color:var(--w);font-family:var(--fb);font-size:.78rem;outline:none;transition:border-color var(--tr)}
+.nl-input::placeholder{color:var(--mu2)}
+.nl-input:focus{border-color:var(--gold)}
+.nl-btn{background:var(--gold);color:var(--blk);border:none;border-radius:6px;padding:.5rem 1rem;font-family:var(--ff);font-size:.73rem;font-weight:700;cursor:pointer;transition:all var(--tr)}
+.nl-btn:hover{background:var(--gold-l)}
+.footer-bottom{padding:1.1rem 0;display:flex;flex-direction:column;align-items:center;gap:.7rem;border-top:1px solid rgba(255,255,255,.05);text-align:center}
+.fb-copy{font-size:.68rem;color:var(--mu2)}
+.fb-copy a{color:var(--gold-d)}
+.fb-copy a:hover{color:var(--gold)}
+.fb-badges-inline{display:flex;gap:.38rem;flex-wrap:wrap;justify-content:center}
+.fbadge{display:flex;align-items:center;gap:.28rem;font-size:.6rem;color:var(--mu);padding:.18rem .55rem;border-radius:4px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06)}
+.fbadge svg{color:var(--gold-d)}
+.fb-links{display:flex;gap:1rem}
+.fb-links a{font-size:.68rem;color:var(--mu2);transition:color var(--tr)}
+.fb-links a:hover{color:var(--gold-l)}
+.footer-disc{padding:.9rem 1.5rem;background:rgba(0,0,0,.22);border-top:1px solid rgba(255,255,255,.03)}
+.footer-disc p{font-size:.6rem;color:var(--mu2);line-height:1.58;max-width:1000px;margin:0 auto;text-align:center}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1080px){.nav-list{display:none}.nav-glob{display:none}.burger{display:flex}}
+@media(max-width:1024px){.footer-main{grid-template-columns:1fr 1fr 1fr}.footer-main .fb{grid-column:1/-1}}
+@media(max-width:768px){
+  section{padding:3.5rem 0}
+  .container{padding:0 1rem}
+  .page-hero{padding:7rem 0 3.5rem}
+  .footer-main{grid-template-columns:1fr}
+  .footer-main .fb{grid-column:1}
+  .nl-inner{flex-direction:column;align-items:flex-start}
+  .nl-form{flex-direction:column;width:100%}
+  .nl-input{width:100%}
+  .nl-btn{width:100%}
+}
+@media(max-width:480px){
+  .page-hero h1{font-size:clamp(1.5rem,8vw,2rem)}
+  .page-hero-desc{font-size:.86rem}
+}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:start}
+.c-info-block{margin-bottom:2rem}
+.c-info-block h3{font-size:1rem;margin-bottom:.5rem}
+.c-info-block p{font-size:.82rem;color:var(--mu);line-height:1.68}
+.office-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.office-card{background:rgba(14,12,7,.7);border:1px solid var(--gold-b);border-radius:12px;padding:1.1rem;transition:all .26s ease}
+.office-card:hover{border-color:rgba(201,168,76,.35);transform:translateY(-2px)}
+.office-flag{font-size:1.5rem;margin-bottom:.5rem}
+.office-city{font-family:var(--ff);font-size:.88rem;font-weight:700;margin-bottom:.18rem}
+.office-addr{font-size:.72rem;color:var(--mu);line-height:1.55}
+.office-role{font-size:.66rem;color:var(--gold-d);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:.35rem}
+.form-box{background:rgba(14,12,7,.75);border:1px solid var(--gold-b);border-radius:var(--rl);padding:2rem;backdrop-filter:blur(12px)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{margin-bottom:1rem;display:flex;flex-direction:column;gap:.4rem}
+.form-label{font-family:var(--ff);font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}
+.form-input,.form-select,.form-textarea{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.18);border-radius:8px;padding:.62rem .9rem;color:var(--w);font-family:var(--fb);font-size:.85rem;outline:none;transition:border-color .24s ease;width:100%}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--mu2)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);background:rgba(201,168,76,.03)}
+.form-select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7060' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center}
+.form-select option{background:#0d0c08;color:#e8e2ce}
+.form-textarea{resize:vertical;min-height:120px}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr}.office-grid{grid-template-columns:1fr 1fr}.form-row{grid-template-columns:1fr}}
+@media(max-width:500px){.office-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<!-- APX STRIP -->
+<div class="apx-strip" id="apxStrip">
+  <div class="apx-strip-bg"></div>
+  <div class="apx-strip-line"></div>
+  <div class="apx-live"><span class="apx-live-dot"></span><span class="apx-live-label">Live</span></div>
+  <div class="apx-scroll" id="apxScroll">
+    <div class="apx-track" id="apxTrack"></div>
+  </div>
+  <div class="apx-fade-l"></div>
+  <div class="apx-fade-r"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Apex<span>Core</span><sup>™</sup></a>
+  <ul class="nav-list">
+    <li class="nav-item">
+      <span class="nav-link">Company <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+      <div class="drop">
+        <div class="drop-head">About</div>
+        <a href="about.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Our Story &amp; Mission</a>
+        <a href="team.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Leadership Team</a>
+        <a href="careers.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Careers <span class="d-new">Hiring</span></a>
+        <a href="contact.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/></svg>Contact Us</a>
+        <a href="dashboard.html" class="d-item" style="color:var(--gold);font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Investor Dashboard <span class="d-new">Live</span></a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <span class="nav-link">Strategies <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+      <div class="drop mega">
+        <div class="drop-col">
+          <div class="drop-head">AI &amp; Quant</div>
+          <a href="services.html#algo" class="m-item"><div class="m-ico">🤖</div><div><div class="m-title">Algorithmic Trading</div><div class="m-desc">HFT &amp; systematic equity · Sharpe 1.94</div></div></a>
+          <a href="services.html#quant" class="m-item"><div class="m-ico">📊</div><div><div class="m-title">Quant Multi-Asset</div><div class="m-desc">Factor models across 40+ asset classes</div></div></a>
+          <a href="services.html#macro" class="m-item"><div class="m-ico">🌐</div><div><div class="m-title">Global Macro AI</div><div class="m-desc">G10 FX · US &amp; EU rates · NLP analysis</div></div></a>
+        </div>
+        <div class="drop-col">
+          <div class="drop-head">Investor Solutions</div>
+          <a href="services.html#inst" class="m-item"><div class="m-ico">🏦</div><div><div class="m-title">Institutional Mandates</div><div class="m-desc">Pensions · Sovereign funds · $250M+</div></div></a>
+          <a href="services.html#pw" class="m-item"><div class="m-ico">💼</div><div><div class="m-title">Private Wealth</div><div class="m-desc">HNWI &amp; family office AI portfolios</div></div></a>
+          <a href="services.html#risk" class="m-item"><div class="m-ico">🔒</div><div><div class="m-title">Risk Intelligence API</div><div class="m-desc">Real-time VaR · CVaR · Stress testing</div></div></a>
+        </div>
+      </div>
+    </li>
+    <li class="nav-item">
+      <span class="nav-link">Funds <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+      <div class="drop" style="min-width:205px">
+        <div class="drop-head">Vehicles</div>
+        <a href="portfolio.html#alpha" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>Alpha Fund LP (US) · +34.8%</a>
+        <a href="portfolio.html#ucits" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>UCITS Fund (EU) · +28.4%</a>
+        <a href="portfolio.html#macro" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>Quant Macro · +22.3%</a>
+        <a href="portfolio.html#retail" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>RetailEdge · +18.5%</a>
+        <a href="portfolio.html" class="d-item" style="color:var(--gold);font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5"/><polyline points="15 3 21 3 21 9"/></svg>Full Performance Report</a>
+      </div>
+    </li>
+    <li class="nav-item"><a href="about.html#markets" class="nav-link">Markets</a></li>
+    <li class="nav-item">
+      <span class="nav-link">Insights <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+      <div class="drop" style="min-width:178px">
+        <div class="drop-head">Knowledge</div>
+        <a href="insights.html#research" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12"/></svg>Market Research</a>
+        <a href="insights.html#ai" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>AI &amp; Quant Blog</a>
+        <a href="insights.html#white" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>White Papers</a>
+        <a href="faq.html" class="d-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg>FAQ</a>
+      </div>
+    </li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-glob"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10z"/></svg>USD</div>
+    <a href="contact.html" class="nav-cta">Get Started</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOB OVERLAY -->
+<div class="mob-overlay" id="mobOverlay"></div>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <div class="mob-header">
+    <span class="mob-logo">Apex<span>Core</span>™</span>
+    <button class="mob-close" id="mobClose" aria-label="Close menu">
+      <span class="mob-close-bar mob-close-bar-a"></span>
+      <span class="mob-close-bar mob-close-bar-b"></span>
+    </button>
+  </div>
+  <div class="mob-body" id="mobBody">
+    <div class="mob-section-label">Main</div>
+    <a href="index.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>Home</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="about.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>About Us</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="team.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>Leadership Team</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="dashboard.html" class="mob-link" style="color:var(--gold)"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>Investor Dashboard <span class="mob-badge-new">Live</span></div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <div class="mob-section-label">Strategies</div>
+    <a href="services.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>All Strategies</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <div class="mob-section-label">Funds</div>
+    <a href="portfolio.html#alpha" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div>Alpha Fund LP +34.8%</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="portfolio.html#ucits" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>UCITS Fund (EU) +28.4%</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <div class="mob-section-label">Resources</div>
+    <a href="insights.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12"/></svg></div>Insights &amp; Research</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="careers.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/></svg></div>Careers <span class="mob-badge-new">Hiring</span></div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+    <a href="faq.html" class="mob-link"><div class="mob-link-label"><div class="mob-link-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg></div>FAQ</div><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a>
+  </div>
+  <div class="mob-cta-group">
+    <a href="contact.html" class="mob-cta-main"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>Get Started</a>
+    <a href="dashboard.html" class="mob-cta-secondary">Investor Dashboard</a>
+    <div class="mob-reg-row">
+      <div class="mob-reg-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>SEC Registered</div>
+      <div class="mob-reg-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>FCA Authorised</div>
+    </div>
+  </div>
+</div>
+
+<div style="height:30px"></div>
+<section class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="page-hero-pill"><span class="dot"></span>Investor Relations · Open to New Mandates</div>
+      <h1>Get In Touch With<br><em>Our Team</em></h1>
+      <p class="page-hero-desc">Schedule an institutional briefing, request fund documentation, or enquire about our investment strategies. Our investor relations team responds within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--c1)">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- LEFT: info -->
+      <div>
+        <div data-reveal>
+          <span class="label">Investor Relations</span>
+          <div class="c-info-block">
+            <h3>Institutional Enquiries</h3>
+            <p>For pension funds, sovereign wealth funds, endowments, and family offices considering allocations of $250M or above. Our institutional team will arrange a full due-diligence process including system demonstrations, strategy calls, and on-site visits to our co-location facilities.</p>
+            <a href="mailto:apexcorecapitals@gmail.com" style="display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;color:var(--gold);font-family:var(--ff);font-weight:600;margin-top:.8rem;transition:gap .22s ease" onmouseover="this.style.gap='.6rem'" onmouseout="this.style.gap='.35rem'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>apexcorecapitals@gmail.com</a>
+          </div>
+          <div class="c-info-block">
+            <h3>Private Wealth &amp; HNWI</h3>
+            <p>For high-net-worth individuals and family offices. Our private wealth team creates bespoke AI-driven portfolios under RIA (US) or AIFM (EU) structures with personalised dashboards and dedicated portfolio managers.</p>
+            <a href="mailto:apexcorecapitals@gmail.com" style="display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;color:var(--gold);font-family:var(--ff);font-weight:600;margin-top:.8rem"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>apexcorecapitals@gmail.com</a>
+          </div>
+          <div class="c-info-block">
+            <h3>RetailEdge Support</h3>
+            <p>For individual investors in the RetailEdge programme. Account opening, KYC, dashboard support, and investment queries.</p>
+            <a href="mailto:apexcorecapitals@gmail.com" style="display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;color:var(--gold);font-family:var(--ff);font-weight:600;margin-top:.8rem"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>apexcorecapitals@gmail.com</a>
+          </div>
+        </div>
+        <div data-reveal>
+          <span class="label">Our Offices</span>
+          <div class="office-grid">
+            <div class="office-card"><div class="office-flag">🇺🇸</div><div class="office-city">New York</div><div class="office-addr">1221 Avenue of the Americas<br>New York, NY 10020<br>United States</div><div class="office-role">Headquarters · SEC Registered</div></div>
+            <div class="office-card"><div class="office-flag">🇬🇧</div><div class="office-city">London</div><div class="office-addr">30 St Mary Axe<br>London, EC3A 8BF<br>United Kingdom</div><div class="office-role">EMEA Hub · FCA Authorised</div></div>
+            <div class="office-card"><div class="office-flag">🇩🇪</div><div class="office-city">Frankfurt</div><div class="office-addr">Taunusanlage 11<br>60329 Frankfurt am Main<br>Germany</div><div class="office-role">EU Operations · AIFMD</div></div>
+            <div class="office-card"><div class="office-flag">🇸🇬</div><div class="office-city">Singapore</div><div class="office-addr">1 Raffles Place<br>Singapore 048616<br>Singapore</div><div class="office-role">APAC Expansion · MAS Licenced</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: form -->
+      <div class="form-box" data-reveal>
+        <h3 style="margin-bottom:1.5rem">Schedule a Briefing</h3>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input id="cf-first" type="text" class="form-input" placeholder="Daniel"/></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input id="cf-last" type="text" class="form-input" placeholder="Reyes"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address</label><input id="cf-email" type="email" class="form-input" placeholder="daniel@institution.com"/></div>
+        <div class="form-group"><label class="form-label">Organisation</label><input id="cf-org" type="text" class="form-input" placeholder="Pension Fund · Family Office · Individual"/></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Investor Type</label>
+            <select id="cf-type" class="form-select">
+              <option value="">Select type...</option>
+              <option>Pension Fund</option>
+              <option>Sovereign Wealth Fund</option>
+              <option>Endowment</option>
+              <option>Family Office</option>
+              <option>Insurance / Float</option>
+              <option>HNWI / Individual</option>
+              <option>Other Institutional</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">AUM / Investment Size</label>
+            <select id="cf-aum" class="form-select">
+              <option value="">Select range...</option>
+              <option>Below $1M</option>
+              <option>$1M - $10M</option>
+              <option>$10M - $50M</option>
+              <option>$50M - $250M</option>
+              <option>$250M - $1B</option>
+              <option>$1B+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Fund Interest</label>
+          <select id="cf-fund" class="form-select">
+            <option value="">Select fund...</option>
+            <option>Alpha Fund LP (US · $250K min)</option>
+            <option>ApexCore UCITS (EU · €100K min)</option>
+            <option>Quant Macro Fund (Cayman · $1M min)</option>
+            <option>RetailEdge ($5K min)</option>
+            <option>Risk Intelligence API</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Message</label><textarea id="cf-msg" class="form-textarea" placeholder="Tell us about your mandate, investment objectives, or questions. We will follow up within 24 hours."></textarea></div>
+        <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem">
+          <input type="checkbox" id="consent" style="width:15px;height:15px;accent-color:var(--gold)"/>
+          <label for="consent" style="font-size:.72rem;color:var(--mu);line-height:1.5">I consent to ApexCore Capital storing my information to respond to this enquiry. I have read the <a href="privacy.html" style="color:var(--gold)">Privacy Policy</a>.</label>
+        </div>
+        <button id="cf-btn" class="btn btn-p" style="width:100%;justify-content:center" onclick="submitContactForm(this)">
+          Send Message <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </button>
+        <p style="font-size:.66rem;color:var(--mu2);margin-top:.85rem;text-align:center">Your information is encrypted and never sold. Response within 24 business hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-main">
+        <div class="fb">
+          <a href="index.html" class="fb-logo">Apex<span>Core</span> Capital<sup>™</sup></a>
+          <p class="fb-desc">SEC-registered, FCA-authorised quantitative asset management. Transformer-based AI across US, European and global markets.</p>
+        </div>
+        <div class="fcol">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>About ApexCore</a></li>
+            <li><a href="team.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Leadership Team</a></li>
+            <li><a href="careers.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Careers</a></li>
+            <li><a href="contact.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Contact</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h5>Funds &amp; Strategies</h5>
+          <ul>
+            <li><a href="portfolio.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Alpha Fund LP</a></li>
+            <li><a href="portfolio.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>UCITS Fund (EU)</a></li>
+            <li><a href="services.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>All Strategies</a></li>
+            <li><a href="faq.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Investor FAQ</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h5>Legal &amp; Compliance</h5>
+          <ul>
+            <li><a href="privacy.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Privacy Policy</a></li>
+            <li><a href="terms.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Terms of Service</a></li>
+            <li><a href="disclaimer.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Investment Disclaimer</a></li>
+            <li><a href="sitemap.html"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-nl">
+        <div class="nl-inner">
+          <div class="nl-text"><h4>Intelligence Briefing</h4><p>Weekly AI-generated macro outlook · 18,500+ subscribers.</p></div>
+          <div class="nl-form"><input type="email" class="nl-input" placeholder="your@institution.com"/><button class="nl-btn">Subscribe</button></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="fb-copy">© 2025 ApexCore Capital LLC &amp; ApexCore Capital Ltd. <a href="disclaimer.html">Disclaimer</a></p>
+        <div class="fb-badges-inline">
+          <div class="fbadge"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>SEC RIA</div>
+          <div class="fbadge"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>FCA Authorised</div>
+          <div class="fbadge"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>AIFMD Compliant</div>
+          <div class="fbadge"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Audited · Deloitte</div>
+        </div>
+        <div class="fb-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="sitemap.html">Sitemap</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-disc"><p>ApexCore Capital LLC is registered as an Investment Adviser with the U.S. Securities and Exchange Commission (SEC). ApexCore Capital Ltd is authorised and regulated by the Financial Conduct Authority (FCA), UK (FRN: 987654). EU operations are conducted under AIFMD via passporting. Past performance is not indicative of future results. All investments involve risk including possible loss of principal. This material is for informational purposes only and does not constitute investment advice or an offer to buy or sell any security.</p></div>
+</footer>
+<script>
+const nb=document.querySelector('.navbar');
+window.addEventListener('scroll',()=>nb.classList.toggle('scrolled',scrollY>50));
+const burger=document.getElementById('burger'),mob=document.getElementById('mobNav'),closeBtn=document.getElementById('mobClose'),overlay=document.getElementById('mobOverlay');
+function openMob(){mob.classList.add('open');overlay.classList.add('open');document.body.style.overflow='hidden';const sp=burger.querySelectorAll('span');sp[0].style.transform='rotate(45deg) translate(5px,5px)';sp[1].style.opacity='0';sp[2].style.transform='rotate(-45deg) translate(5px,-5px)';}
+function closeMob(){mob.classList.remove('open');overlay.classList.remove('open');document.body.style.overflow='';const sp=burger.querySelectorAll('span');sp[0].style.transform='';sp[1].style.opacity='1';sp[2].style.transform='';}
+function toggleMob(){mob.classList.contains('open')?closeMob():openMob();}
+burger.addEventListener('click',e=>{e.stopPropagation();toggleMob();});
+closeBtn.addEventListener('click',closeMob);overlay.addEventListener('click',closeMob);
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMob));
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('[data-reveal]').forEach(el=>ro.observe(el));
+function cnt(el){const target=parseFloat(el.dataset.target),suf=el.dataset.suffix||'',pre=el.dataset.prefix||'';const dur=1800,s=performance.now();const dec=String(target).includes('.')?String(target).split('.')[1].length:0;function u(ts){const p=Math.min((ts-s)/dur,1),e=1-Math.pow(1-p,3);el.textContent=pre+(e*target).toFixed(dec)+suf;if(p<1)requestAnimationFrame(u);}requestAnimationFrame(u);}
+const co=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){cnt(e.target);co.unobserve(e.target);}});},{threshold:0.5});
+document.querySelectorAll('[data-counter]').forEach(el=>co.observe(el));
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{const q=item.querySelector('.faq-q');if(!q)return;q.addEventListener('click',()=>{const open=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!open)item.classList.add('open');});});
+// APX strip
+(function(){const FEEDS=[{id:'ACX-a',p:3847.24,drift:.00042,vol:.0008,apex:true},{id:'QNX-1',p:1284.60,drift:.00018,vol:.0012,apex:false},{id:'VLT-7',p:492.38,drift:-.00006,vol:.0019,apex:false},{id:'MRX-D',p:2103.75,drift:.00031,vol:.0009,apex:false},{id:'SIG-b',p:718.92,drift:.00055,vol:.0014,apex:false},{id:'ALT-9',p:5620.10,drift:-.00011,vol:.0006,apex:false},{id:'KVX-3',p:339.47,drift:.00027,vol:.0022,apex:false},{id:'PHI-O',p:8814.55,drift:.00038,vol:.0007,apex:false},{id:'TRX-II',p:1057.83,drift:-.00008,vol:.0016,apex:false},{id:'NVX-4',p:247.19,drift:.00044,vol:.0021,apex:false},{id:'ZPH-G',p:4231.60,drift:.00009,vol:.0011,apex:false},{id:'ACX-S',p:2958.37,drift:.00035,vol:.0010,apex:true}];const state=FEEDS.map(f=>({...f,cur:f.p,prev:f.p,mom:0}));function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}function tick(s){const dt=1/3600,Z=gauss();s.mom=s.mom*.85+Z*.15;const ret=(s.drift-s.vol*s.vol/2)*dt+s.vol*Math.sqrt(dt)*(Z*.75+s.mom*.25);s.prev=s.cur;s.cur=Math.max(s.cur*Math.exp(ret),.01);}function fmt(v){if(v>=10000)return v.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,',');if(v>=1000)return v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return v.toFixed(2);}const track=document.getElementById('apxTrack');if(!track)return;function makeSet(){return state.map(s=>{const d=document.createElement('div');d.className='apx-item'+(s.apex?' apx-item-apex':'');d.innerHTML=`<span class="apx-code">${s.id}</span><span class="apx-val" data-val="${s.id}">${fmt(s.cur)}</span><span class="apx-chg-up" data-chg="${s.id}">0.000%</span>`;return d;});}function makeSep(){const d=document.createElement('div');d.className='apx-item apx-item-apex';d.innerHTML='<span class="apx-code" style="font-size:.5rem;letter-spacing:.18em;color:var(--gold-d)">APEX SIGNAL FEED</span>';return d;}makeSet().forEach(el=>track.appendChild(el));track.appendChild(makeSep());makeSet().forEach(el=>track.appendChild(el));track.appendChild(makeSep());const vn={},cn={};track.querySelectorAll('[data-val]').forEach(el=>{const k=el.dataset.val;(vn[k]||(vn[k]=[])).push(el);});track.querySelectorAll('[data-chg]').forEach(el=>{const k=el.dataset.chg;(cn[k]||(cn[k]=[])).push(el);});function update(){state.forEach(s=>{const c=((s.cur-s.prev)/s.prev)*100;const sign=c>=0;const cStr=(sign?'▲':'▼')+Math.abs(c).toFixed(3)+'%';(vn[s.id]||[]).forEach(el=>el.textContent=fmt(s.cur));(cn[s.id]||[]).forEach(el=>{el.textContent=cStr;el.className=sign?'apx-chg-up':'apx-chg-dn';});});}function run(){state.forEach(tick);update();}run();setInterval(run,1400);const sc=document.getElementById('apxScroll');if(sc){sc.addEventListener('mouseenter',()=>track.style.animationPlayState='paused');sc.addEventListener('mouseleave',()=>track.style.animationPlayState='running');}})();
+// active nav link
+(function(){const path=window.location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.nav-link,.d-item').forEach(el=>{const href=(el.getAttribute('href')||'').split('#')[0];if(href===path)el.classList.add('active');});})();
+// Contact form → opens mailto with pre-filled details
+function submitContactForm(btn){
+  const g=id=>document.getElementById(id);
+  const first=g('cf-first').value.trim();
+  const last=g('cf-last').value.trim();
+  const email=g('cf-email').value.trim();
+  const org=g('cf-org').value.trim();
+  const type=g('cf-type').value;
+  const aum=g('cf-aum').value;
+  const fund=g('cf-fund').value;
+  const msg=g('cf-msg').value.trim();
+  if(!first||!last||!email){
+    btn.textContent='Please fill required fields';
+    btn.style.background='#c0392b';btn.style.color='#fff';
+    setTimeout(()=>{btn.innerHTML='Send Message <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>';btn.style.background='';btn.style.color='';},2500);
+    return;
+  }
+  const subject=encodeURIComponent('ApexCore Capital Enquiry – '+first+' '+last);
+  const body=encodeURIComponent(
+    'First Name: '+first+'\n'+
+    'Last Name: '+last+'\n'+
+    'Email: '+email+'\n'+
+    'Organisation: '+(org||'—')+'\n'+
+    'Investor Type: '+(type||'—')+'\n'+
+    'AUM / Investment Size: '+(aum||'—')+'\n'+
+    'Fund Interest: '+(fund||'—')+'\n\n'+
+    'Message:\n'+(msg||'—')
+  );
+  window.location.href='mailto:apexcorecapitals@gmail.com?subject='+subject+'&body='+body;
+}
+</script>
+</body></html>
